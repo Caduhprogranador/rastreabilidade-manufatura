@@ -1,1 +1,149 @@
 
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rastreabilidade de Manufatura</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f3f5f9;color:#17243a}
+.layout{display:flex;min-height:100vh}
+.sidebar{width:245px;background:#14243a;color:white;padding:25px 16px}
+.logo{font-size:19px;font-weight:bold;margin-bottom:38px}
+.logo span{color:#48a6ff}
+.menu a{display:block;color:#cbd5e1;text-decoration:none;padding:14px;border-radius:8px;margin:5px 0}
+.menu a.active,.menu a:hover{background:#263d5b;color:white}
+.main{flex:1;padding:30px;min-width:0}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:28px;gap:15px}
+.top h1{font-size:25px;margin:0}
+.tag{background:#e0f2e9;color:#16834c;padding:8px 12px;border-radius:20px;font-size:12px}
+.subtitle{color:#718096;margin-top:8px;font-size:14px}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(150px,1fr));gap:16px;margin-bottom:25px}
+.card,.panel{background:white;border:1px solid #e4e9f0;border-radius:12px;padding:20px}
+.card small{color:#718096}
+.number{font-size:30px;font-weight:bold;margin-top:12px}
+.blue{color:#2878d0}.green{color:#15945b}.red{color:#d34c4c}.orange{color:#d68a20}
+.panel{margin-bottom:22px}
+.panel h2{font-size:17px;margin:0 0 18px}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+input,select{padding:12px;border:1px solid #d8dee8;border-radius:8px;background:white;font-size:14px}
+input{flex:1;min-width:200px}
+table{width:100%;border-collapse:collapse;white-space:nowrap}
+th,td{text-align:left;padding:14px 12px;border-bottom:1px solid #edf0f4;font-size:13px}
+th{color:#718096;background:#f8fafc}
+.status{padding:6px 9px;border-radius:20px;font-size:11px;font-weight:bold}
+.done{background:#e0f5e9;color:#16834c}
+.pending{background:#fff0dc;color:#b66a08}
+.none{background:#fee8e8;color:#c23b3b}
+.btn{border:0;border-radius:8px;padding:11px 15px;background:#236fc2;color:white;cursor:pointer}
+.btn:hover{background:#195b9f}
+.footer{color:#8792a3;font-size:12px;margin-top:20px}
+@media(max-width:900px){.cards{grid-template-columns:repeat(2,1fr)}.sidebar{width:190px}}
+@media(max-width:600px){.sidebar{width:65px;padding:15px 5px}.logo{font-size:0}.menu a{font-size:0;text-align:center}.menu a:first-letter{font-size:18px}.main{padding:16px}.cards{grid-template-columns:1fr 1fr}.top h1{font-size:19px}}
+</style>
+</head>
+<body>
+<div class="layout">
+<aside class="sidebar">
+  <div class="logo">MANU<span>TRACK</span></div>
+  <nav class="menu">
+    <a class="active" href="#">▦ &nbsp; Dashboard</a>
+    <a href="#operacoes">▤ &nbsp; Operações</a>
+    <a href="#historico">◷ &nbsp; Histórico</a>
+    <a href="#documentacao">▣ &nbsp; Documentação</a>
+  </nav>
+</aside>
+
+<main class="main">
+  <div class="top">
+    <div>
+      <h1>Rastreabilidade de Manufatura</h1>
+      <div class="subtitle">Controle de operações e alterações de balanceamento</div>
+    </div>
+    <span class="tag">● Ambiente de demonstração</span>
+  </div>
+
+  <section class="cards">
+    <div class="card"><small>Operações exibidas</small><div class="number blue" id="total">4</div></div>
+    <div class="card"><small>Com alteração</small><div class="number green" id="alteradas">1</div></div>
+    <div class="card"><small>Sem alteração</small><div class="number red" id="naoAlteradas">2</div></div>
+    <div class="card"><small>Em andamento</small><div class="number orange" id="andamento">1</div></div>
+  </section>
+
+  <section class="panel" id="operacoes">
+    <h2>Consulta de operações MAN POWER</h2>
+    <div class="filters">
+      <input id="busca" placeholder="Pesquisar MAN POWER, atividade ou estação..." oninput="filtrar()">
+      <select id="linha" onchange="filtrar()">
+        <option value="">Todas as linhas</option>
+        <option>T</option><option>C</option><option>F</option><option>SUB PART'S</option>
+      </select>
+      <select id="statusFiltro" onchange="filtrar()">
+        <option value="">Todos os status</option>
+        <option>Alterado</option><option>Não alterado</option><option>Em andamento</option>
+      </select>
+    </div>
+    <div style="overflow-x:auto">
+      <table>
+        <thead><tr><th>MAN POWER</th><th>Linha</th><th>Estação</th><th>Atividade</th><th>Balanceamento</th></tr></thead>
+        <tbody id="tabela"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="panel" id="historico">
+    <h2>Histórico de alterações</h2>
+    <p style="color:#718096;font-size:14px">Selecione uma operação na tabela para consultar seu histórico. A consulta detalhada será habilitada na próxima etapa.</p>
+    <div id="detalhe" style="padding:12px;background:#f8fafc;border-radius:8px;font-size:14px">
+      Nenhuma operação selecionada.
+    </div>
+  </section>
+
+  <section class="panel" id="documentacao">
+    <h2>Controle de documentação</h2>
+    <p style="color:#718096;font-size:14px">Acompanhamento de cronoanálise, instruções de trabalho e vídeos será integrado ao cadastro de alterações.</p>
+  </section>
+
+  <div class="footer">MANUTRACK • Sistema de demonstração • Dados fictícios</div>
+</main>
+</div>
+
+<script>
+const operacoes=[
+ {mp:"T0101",linha:"T",estacao:"T01",atividade:"Montagem de componente",status:"Alterado",historico:"Exemplo: alteração de balanceamento registrada."},
+ {mp:"T0102",linha:"T",estacao:"T01",atividade:"Instalação de chicote",status:"Não alterado",historico:"Nenhuma alteração registrada."},
+ {mp:"T0103",linha:"T",estacao:"T02",atividade:"Montagem de acabamento",status:"Em andamento",historico:"Exemplo: alteração em análise."},
+ {mp:"C0101",linha:"C",estacao:"C01",atividade:"Montagem de suporte",status:"Não alterado",historico:"Nenhuma alteração registrada."}
+];
+
+function mostrar(lista){
+ const corpo=document.getElementById("tabela");
+ corpo.innerHTML="";
+ lista.forEach(op=>{
+  const classe=op.status==="Alterado"?"done":op.status==="Em andamento"?"pending":"none";
+  const tr=document.createElement("tr");
+  tr.innerHTML=`<td><strong>${op.mp}</strong></td><td>${op.linha}</td><td>${op.estacao}</td><td>${op.atividade}</td><td><span class="status ${classe}">${op.status}</span></td>`;
+  tr.style.cursor="pointer";
+  tr.onclick=()=>document.getElementById("detalhe").textContent=op.mp+" — "+op.historico;
+  corpo.appendChild(tr);
+ });
+ document.getElementById("total").textContent=lista.length;
+ document.getElementById("alteradas").textContent=lista.filter(x=>x.status==="Alterado").length;
+ document.getElementById("naoAlteradas").textContent=lista.filter(x=>x.status==="Não alterado").length;
+ document.getElementById("andamento").textContent=lista.filter(x=>x.status==="Em andamento").length;
+}
+function filtrar(){
+ const termo=document.getElementById("busca").value.toLowerCase();
+ const linha=document.getElementById("linha").value;
+ const status=document.getElementById("statusFiltro").value;
+ const resultado=operacoes.filter(op=>
+  (op.mp+" "+op.atividade+" "+op.estacao).toLowerCase().includes(termo)&&
+  (!linha||op.linha===linha)&&(!status||op.status===status)
+ );
+ mostrar(resultado);
+}
+mostrar(operacoes);
+</script>
+</body>
+</html>
