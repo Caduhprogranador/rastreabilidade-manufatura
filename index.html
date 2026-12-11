@@ -1,302 +1,87 @@
-<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Manutrack | Rastreabilidade de Manufatura</title>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<style>
-:root{--navy:#14243a;--blue:#236fc2;--bg:#f3f5f9;--text:#17243a;--muted:#718096;--border:#e4e9f0}
-*{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:var(--bg);color:var(--text)}
-.layout{display:flex;min-height:100vh}
-.sidebar{width:245px;background:var(--navy);color:white;padding:25px 16px;flex-shrink:0}
-.logo{font-size:19px;font-weight:bold;margin:0 0 38px}
-.logo span{color:#48a6ff}
-.menu a{display:block;color:#cbd5e1;text-decoration:none;padding:14px;border-radius:8px;margin:5px 0}
-.menu a.active,.menu a:hover{background:#263d5b;color:white}
-.main{flex:1;padding:30px;min-width:0}
-.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:25px;gap:15px}
-.top h1{font-size:25px;margin:0}
-.subtitle{color:var(--muted);margin-top:8px;font-size:14px}
-.tag{background:#e0f2e9;color:#16834c;padding:8px 12px;border-radius:20px;font-size:12px;white-space:nowrap}
-.cards{display:grid;grid-template-columns:repeat(4,minmax(140px,1fr));gap:16px;margin-bottom:22px}
-.card,.panel{background:white;border:1px solid var(--border);border-radius:12px;padding:20px}
-.card small{color:var(--muted)}
-.number{font-size:30px;font-weight:bold;margin-top:12px}
-.blue{color:#2878d0}.green{color:#15945b}.red{color:#d34c4c}.orange{color:#d68a20}
-.panel{margin-bottom:22px}
-.panel h2{font-size:17px;margin:0 0 18px}
-.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}
-input,select,textarea{padding:11px 12px;border:1px solid #d8dee8;border-radius:8px;background:white;font:14px Arial;color:var(--text);width:100%}
-.filters input{flex:1;min-width:220px;width:auto}
-.filters select{width:auto;min-width:155px}
-table{width:100%;border-collapse:collapse;white-space:nowrap}
-th,td{text-align:left;padding:13px 12px;border-bottom:1px solid #edf0f4;font-size:13px}
-th{color:var(--muted);background:#f8fafc}
-tbody tr{cursor:pointer}tbody tr:hover{background:#f7faff}
-.status{display:inline-block;padding:6px 9px;border-radius:20px;font-size:11px;font-weight:bold}
-.done{background:#e0f5e9;color:#16834c}.pending{background:#fff0dc;color:#b66a08}.none{background:#fee8e8;color:#c23b3b}
-.btn{border:0;border-radius:8px;padding:11px 15px;background:var(--blue);color:white;cursor:pointer;font-weight:bold}
-.btn:hover{background:#195b9f}.btn.secondary{background:#e9eef5;color:#263d5b}.btn.danger{background:#a83232}
-.actions{display:flex;gap:8px;flex-wrap:wrap}
-.detailbox{padding:14px;background:#f8fafc;border-radius:8px;font-size:14px}
-.detailhead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}
-.historyitem{border-left:3px solid #236fc2;padding:2px 0 14px 14px;margin:12px 0}
-.historymeta{color:var(--muted);font-size:12px;margin:5px 0}
-.muted{color:var(--muted);font-size:13px}
-.footer{color:#8792a3;font-size:12px;margin-top:20px}
-.hidden{display:none!important}
-.modal{position:fixed;inset:0;background:#10182799;display:flex;align-items:center;justify-content:center;padding:18px;z-index:10}
-.modalbox{background:white;border-radius:14px;padding:24px;width:min(620px,100%);max-height:92vh;overflow:auto}
-.modalbox h2{margin:0 0 18px}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:13px}.field{display:flex;flex-direction:column;gap:6px}.field.full{grid-column:1/-1}.field label{font-size:12px;color:#536174;font-weight:bold}
-.checks{display:flex;gap:18px;flex-wrap:wrap}.checks label{font-size:13px;display:flex;align-items:center;gap:7px}.checks input{width:auto}
-.modalactions{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}
-#loginScreen{position:fixed;inset:0;background:#edf1f6;display:flex;align-items:center;justify-content:center;padding:18px;z-index:20}
-.loginbox{background:white;border:1px solid var(--border);border-radius:14px;padding:28px;width:min(420px,100%);box-shadow:0 12px 35px #15243a18}
-.loginbox h1{font-size:23px;margin:0 0 8px}.loginbox p{color:var(--muted);font-size:14px;line-height:1.5}
-.loginbox .field{margin:14px 0}.loginbox .btn{width:100%}
-#toast{position:fixed;right:20px;bottom:20px;background:#14243a;color:white;padding:13px 17px;border-radius:9px;z-index:30;max-width: min(420px, calc(100% - 40px));box-shadow:0 5px 20px #0002}
-@media(max-width:900px){.cards{grid-template-columns:repeat(2,1fr)}.sidebar{width:190px}}
-@media(max-width:600px){.layout{display:block}.sidebar{width:100%;padding:12px}.logo{margin:0 0 8px}.menu{display:flex;overflow:auto}.menu a{white-space:nowrap;padding:10px}.main{padding:15px}.cards{grid-template-columns:1fr 1fr}.top{align-items:flex-start;flex-direction:column}.top h1{font-size:20px}.formgrid{grid-template-columns:1fr}.field.full{grid-column:auto}}
-</style>
-</head>
-<body>
+-- MANUTRACK: suporte à edição de registros com trilha de auditoria
+-- Execute este script uma única vez no Supabase > SQL Editor > Run.
 
-<div id="loginScreen">
-  <form class="loginbox" id="loginForm">
-    <div class="logo">MANU<span>TRACK</span></div>
-    <h1>Acesso ao sistema</h1>
-    <p>Entre com o e-mail e a senha cadastrados no Manutrack.</p>
-    <div class="field"><label for="email">E-mail</label><input id="email" type="email" autocomplete="username" required></div>
-    <div class="field"><label for="password">Senha</label><input id="password" type="password" autocomplete="current-password" required></div>
-    <button class="btn" id="loginButton" type="submit">Entrar</button>
-    <p class="muted" id="loginMessage" aria-live="polite"></p>
-  </form>
-</div>
+create table if not exists public.historico_edicoes (
+  id uuid primary key default gen_random_uuid(),
+  historico_id uuid not null references public.historico_alteracoes(id) on delete restrict,
+  alterado_por uuid not null references auth.users(id),
+  dados_anteriores jsonb not null,
+  dados_novos jsonb not null,
+  alterado_em timestamptz not null default now()
+);
 
-<div class="layout" id="app" hidden>
-<aside class="sidebar">
-  <div class="logo">MANU<span>TRACK</span></div>
-  <nav class="menu">
-    <a class="active" href="#dashboard">▦ &nbsp; Dashboard</a>
-    <a href="#operacoes">▤ &nbsp; Operações</a>
-    <a href="#historico">◷ &nbsp; Histórico</a>
-    <a href="#documentacao">▣ &nbsp; Documentação</a>
-  </nav>
-</aside>
-<main class="main">
-  <div class="top" id="dashboard">
-    <div><h1>Rastreabilidade de Manufatura</h1><div class="subtitle">Controle de operações e alterações de balanceamento</div></div>
-    <div class="actions"><span class="tag" id="userTag">● Conectado</span><button class="btn secondary" id="logoutButton">Sair</button></div>
-  </div>
+alter table public.historico_edicoes enable row level security;
 
-  <section class="cards">
-    <div class="card"><small>Operações cadastradas</small><div class="number blue" id="total">—</div></div>
-    <div class="card"><small>Com alteração concluída</small><div class="number green" id="alteradas">—</div></div>
-    <div class="card"><small>Sem alteração registrada</small><div class="number red" id="naoAlteradas">—</div></div>
-    <div class="card"><small>Em andamento / pendentes</small><div class="number orange" id="andamento">—</div></div>
-  </section>
+grant select on public.historico_edicoes to authenticated;
 
-  <section class="panel" id="operacoes">
-    <div class="detailhead"><h2>Consulta de operações MAN POWER</h2><button class="btn" id="newChangeButton">+ Registrar alteração</button></div>
-    <div class="filters">
-      <input id="busca" placeholder="Pesquisar MAN POWER, atividade ou estação...">
-      <select id="linha"><option value="">Todas as linhas</option><option value="LINHA T">LINHA T</option><option value="LINHA C">LINHA C</option><option value="LINHA F">LINHA F</option><option value="SUB PART'S">SUB PART'S</option></select>
-      <select id="statusFiltro"><option value="">Todos os status</option><option>Alterado</option><option>Não alterado</option><option>Em andamento</option></select>
-    </div>
-    <div style="overflow-x:auto">
-      <table><thead><tr><th>MAN POWER</th><th>Linha</th><th>Estação</th><th>Lado</th><th>Atividade</th><th>Balanceamento</th></tr></thead><tbody id="tabela"><tr><td colspan="6">Carregando operações...</td></tr></tbody></table>
-    </div>
-    <p class="muted" id="tableInfo"></p>
-  </section>
+drop policy if exists "Usuarios autenticados podem consultar auditoria" on public.historico_edicoes;
+create policy "Usuarios autenticados podem consultar auditoria"
+on public.historico_edicoes
+for select
+to authenticated
+using (true);
 
-  <section class="panel" id="historico">
-    <h2>Histórico de alterações</h2>
-    <div class="detailbox" id="detalhe">Selecione uma operação na tabela para consultar seu histórico.</div>
-  </section>
+-- A função faz a validação do perfil e grava auditoria + edição na mesma transação.
+create or replace function public.editar_historico_alteracao(
+  p_historico_id uuid,
+  p_dados_novos jsonb
+)
+returns void
+language plpgsql
+security definer
+set search_path = public, auth
+as $$
+declare
+  v_role text;
+  v_registro public.historico_alteracoes%rowtype;
+begin
+  if auth.uid() is null then
+    raise exception 'Sessão não autenticada.';
+  end if;
 
-  <section class="panel" id="documentacao">
-    <h2>Controle de documentação</h2>
-    <p class="muted">Os indicadores de cronoanálise, IT e vídeo são apresentados nos registros do histórico de cada operação.</p>
-  </section>
-  <div class="footer">MANUTRACK • Rastreabilidade de operações e histórico de balanceamento</div>
-</main>
-</div>
+  select role into v_role
+  from public.profiles
+  where id = auth.uid();
 
-<div class="modal hidden" id="changeModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-  <form class="modalbox" id="changeForm">
-    <h2 id="modalTitle">Registrar alteração de balanceamento</h2>
-    <div class="formgrid">
-      <div class="field full"><label for="changeOperation">Operação MAN POWER</label><select id="changeOperation" required></select></div>
-      <div class="field"><label for="changeDate">Data da alteração</label><input id="changeDate" type="date" required></div>
-      <div class="field"><label for="changeStatus">Situação</label><select id="changeStatus" required><option value="Pendente">Pendente</option><option value="Em andamento">Em andamento</option><option value="Concluida">Concluída</option></select></div>
-      <div class="field full"><label for="changeDescription">Descrição da alteração</label><textarea id="changeDescription" rows="3" required placeholder="Descreva o que foi alterado no balanceamento..."></textarea></div>
-      <div class="field full"><label for="changeReason">Motivo / justificativa</label><textarea id="changeReason" rows="2" placeholder="Informe o motivo da alteração..."></textarea></div>
-      <div class="field full"><label>Documentação atualizada</label><div class="checks">
-        <label><input type="checkbox" id="chronoCheck"> Cronoanálise</label>
-        <label><input type="checkbox" id="itCheck"> IT</label>
-        <label><input type="checkbox" id="videoCheck"> Vídeo</label>
-      </div></div>
-      <div class="field full"><label for="changeNotes">Observações</label><textarea id="changeNotes" rows="2" placeholder="Observações adicionais..."></textarea></div>
-    </div>
-    <div class="modalactions"><button class="btn secondary" type="button" id="cancelModal">Cancelar</button><button class="btn" id="saveChangeButton" type="submit">Salvar no histórico</button></div>
-  </form>
-</div>
-<div id="toast" class="hidden" role="status"></div>
+  if v_role not in ('admin', 'responsavel') then
+    raise exception 'Seu perfil não tem permissão para editar registros.';
+  end if;
 
-<script>
-/* Configuração pública do projeto. A chave Publishable pode ficar no frontend.
-   Nunca coloque aqui uma chave secret ou service_role. */
-const SUPABASE_URL = "https://vwengmekrfnvjcgatoqc.supabase.co";
-const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_c8oZ9v8jC8TfnDv7mRmSBQ_Em2Cu2c3";
+  select * into v_registro
+  from public.historico_alteracoes
+  where id = p_historico_id
+  for update;
 
-const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
-let currentUser = null;
-let currentProfile = null;
-let allOperations = [];
-let historyByOperation = new Map();
-let selectedOperation = null;
-let toastTimer = null;
+  if not found then
+    raise exception 'Registro de histórico não encontrado.';
+  end if;
 
-const $ = id => document.getElementById(id);
-function notify(message, isError=false){
-  const el=$("toast"); el.textContent=message; el.style.background=isError?"#9b2929":"#14243a"; el.classList.remove("hidden");
-  clearTimeout(toastTimer); toastTimer=setTimeout(()=>el.classList.add("hidden"),4500);
-}
-function escapeText(value){return String(value??"");}
-function operationStatus(opId){
-  const list=historyByOperation.get(opId)||[];
-  if(!list.length) return "Não alterado";
-  const latest=[...list].sort((a,b)=>new Date(b.created_at||b.data_alteracao)-new Date(a.created_at||a.data_alteracao))[0];
-  return latest.status==="Concluida" ? "Alterado" : "Em andamento";
-}
-function statusClass(status){return status==="Alterado"?"done":status==="Em andamento"?"pending":"none";}
-function updateCards(){
-  const counts=allOperations.reduce((acc,op)=>{acc[operationStatus(op.id)]++;return acc},{ "Alterado":0,"Não alterado":0,"Em andamento":0});
-  $("total").textContent=allOperations.length;
-  $("alteradas").textContent=counts["Alterado"];
-  $("naoAlteradas").textContent=counts["Não alterado"];
-  $("andamento").textContent=counts["Em andamento"];
-}
-function fillOperationSelect(){
-  const select=$("changeOperation"); select.replaceChildren();
-  allOperations.forEach(op=>{
-    const option=document.createElement("option"); option.value=op.id;
-    option.textContent=`${op.man_power} | ${op.linha} | ${op.estacao||"Sem estação"} | ${op.atividade||""}`;
-    select.appendChild(option);
-  });
-  if(selectedOperation) select.value=selectedOperation.id;
-}
-function renderTable(){
-  const term=$("busca").value.trim().toLowerCase();
-  const line=$("linha").value; const status=$("statusFiltro").value;
-  const filtered=allOperations.filter(op=>{
-    const hay=[op.man_power,op.atividade,op.estacao,op.linha,op.lado].join(" ").toLowerCase();
-    return (!term||hay.includes(term))&&(!line||op.linha===line)&&(!status||operationStatus(op.id)===status);
-  });
-  const body=$("tabela"); body.replaceChildren();
-  if(!filtered.length){const tr=document.createElement("tr"),td=document.createElement("td");td.colSpan=6;td.textContent="Nenhuma operação encontrada.";tr.appendChild(td);body.appendChild(tr);}
-  filtered.forEach(op=>{
-    const tr=document.createElement("tr");
-    [op.man_power,op.linha,op.estacao,op.lado,op.atividade].forEach((value,index)=>{
-      const td=document.createElement("td");td.textContent=escapeText(value)||(index===3?"—":"");if(index===0){const strong=document.createElement("strong");strong.textContent=escapeText(value);td.replaceChildren(strong);}tr.appendChild(td);
-    });
-    const td=document.createElement("td"),badge=document.createElement("span"),status=operationStatus(op.id);
-    badge.className=`status ${statusClass(status)}`;badge.textContent=status;td.appendChild(badge);tr.appendChild(td);
-    tr.addEventListener("click",()=>showOperation(op));body.appendChild(tr);
-  });
-  $("tableInfo").textContent=`Exibindo ${filtered.length} de ${allOperations.length} operações.`;
-  updateCards();
-}
-function showOperation(op){
-  selectedOperation=op;const detail=$("detalhe");detail.replaceChildren();
-  const title=document.createElement("strong");title.textContent=`${op.man_power} — ${op.atividade||"Atividade não informada"}`;detail.appendChild(title);
-  const summary=document.createElement("p");summary.className="muted";summary.textContent=`${op.linha} • Estação ${op.estacao||"—"} • Lado ${op.lado||"—"} • Status: ${operationStatus(op.id)}`;detail.appendChild(summary);
-  const records=historyByOperation.get(op.id)||[];
-  if(!records.length){const p=document.createElement("p");p.textContent="Nenhuma alteração de balanceamento registrada para esta operação.";detail.appendChild(p);}
-  else{
-    [...records].sort((a,b)=>new Date(b.data_alteracao)-new Date(a.data_alteracao)).forEach(record=>{
-      const item=document.createElement("div");item.className="historyitem";
-      const desc=document.createElement("strong");desc.textContent=record.descricao;item.appendChild(desc);
-      const meta=document.createElement("div");meta.className="historymeta";
-      const date=record.data_alteracao?new Date(record.data_alteracao+"T12:00:00").toLocaleDateString("pt-BR"):"Data não informada";
-      meta.textContent=`${date} • ${record.responsavel_nome||"Responsável registrado"} • ${record.status}`;item.appendChild(meta);
-      if(record.motivo){const p=document.createElement("p");p.textContent="Motivo: "+record.motivo;item.appendChild(p);}
-      const docs=document.createElement("p");docs.className="muted";docs.textContent=`Cronoanálise: ${record.cronoanálise_atualizada?"Atualizada":"Pendente"} • IT: ${record.it_atualizada?"Atualizada":"Pendente"} • Vídeo: ${record.video_atualizado?"Atualizado":"Pendente"}`;item.appendChild(docs);
-      if(record.observacoes){const obs=document.createElement("p");obs.textContent="Observações: "+record.observacoes;item.appendChild(obs);}
-      detail.appendChild(item);
-    });
-  }
-  $("changeOperation").value=op.id;
-}
-async function loadData(){
-  $("tabela").innerHTML='<tr><td colspan="6">Carregando operações...</td></tr>';
-  const [opsResult,historyResult]=await Promise.all([
-    client.from("operacoes").select("id,linha,estacao,man_power,lado,atividade,modelos").order("linha").order("estacao").order("man_power"),
-    client.from("historico_alteracoes").select("id,operacao_id,data_alteracao,responsavel_id,descricao,motivo,status,cronoanálise_atualizada,it_atualizada,video_atualizado,observacoes,created_at").order("data_alteracao",{ascending:false})
-  ]);
-  if(opsResult.error) throw opsResult.error;
-  if(historyResult.error) throw historyResult.error;
-  allOperations=opsResult.data||[];
-  const history=historyResult.data||[];
-  const ids=[...new Set(history.map(r=>r.responsavel_id).filter(Boolean))];
-  let names={};
-  if(ids.length){
-    const {data:profiles,error}=await client.from("profiles").select("id,full_name").in("id",ids);
-    if(!error) (profiles||[]).forEach(p=>names[p.id]=p.full_name);
-  }
-  history.forEach(r=>{r.responsavel_nome=names[r.responsavel_id]||"Responsável";if(!historyByOperation.has(r.operacao_id))historyByOperation.set(r.operacao_id,[]);historyByOperation.get(r.operacao_id).push(r);});
-  fillOperationSelect();renderTable();
-  if(selectedOperation){const fresh=allOperations.find(x=>x.id===selectedOperation.id);if(fresh)showOperation(fresh);}
-}
-async function loadProfile(user){
-  const {data,error}=await client.from("profiles").select("id,full_name,role").eq("id",user.id).single();
-  if(error) throw error;
-  currentProfile=data;
-  $("userTag").textContent=`● ${data.full_name||user.email} • ${data.role}`;
-  $("newChangeButton").classList.toggle("hidden",!["admin","responsavel"].includes(data.role));
-}
-async function showApp(user){
-  currentUser=user;
-  try{await loadProfile(user);$("loginScreen").classList.add("hidden");$("app").hidden=false;await loadData();}
-  catch(error){$("app").hidden=true;$("loginScreen").classList.remove("hidden");$("loginMessage").textContent="Não foi possível carregar o perfil/dados: "+error.message;}
-}
-$("loginForm").addEventListener("submit",async e=>{
-  e.preventDefault();$("loginButton").disabled=true;$("loginMessage").textContent="Validando acesso...";
-  const {data,error}=await client.auth.signInWithPassword({email:$("email").value.trim(),password:$("password").value});
-  $("loginButton").disabled=false;
-  if(error){$("loginMessage").textContent=error.message;return;}
-  $("loginMessage").textContent="Acesso autorizado.";await showApp(data.user);
-});
-$("logoutButton").addEventListener("click",async()=>{await client.auth.signOut();location.reload();});
-$("busca").addEventListener("input",renderTable);$("linha").addEventListener("change",renderTable);$("statusFiltro").addEventListener("change",renderTable);
-function openModal(){if(!["admin","responsavel"].includes(currentProfile?.role)){notify("Seu perfil permite apenas consulta.",true);return;}if(!allOperations.length){notify("Não há operações carregadas.",true);return;}$("changeDate").value=new Date().toISOString().slice(0,10);$("changeModal").classList.remove("hidden");}
-function closeModal(){$("changeModal").classList.add("hidden");$("changeForm").reset();}
-$("newChangeButton").addEventListener("click",openModal);$("cancelModal").addEventListener("click",closeModal);
-$("changeForm").addEventListener("submit",async e=>{
-  e.preventDefault();const button=$("saveChangeButton");button.disabled=true;button.textContent="Salvando...";
-  const payload={
-    operacao_id:$("changeOperation").value,
-    data_alteracao:$("changeDate").value,
-    responsavel_id:currentUser.id,
-    descricao:$("changeDescription").value.trim(),
-    motivo:$("changeReason").value.trim()||null,
-    status:$("changeStatus").value,
-    "cronoanálise_atualizada":$("chronoCheck").checked,
-    it_atualizada:$("itCheck").checked,
-    video_atualizado:$("videoCheck").checked,
-    observacoes:$("changeNotes").value.trim()||null
-  };
-  const {error}=await client.from("historico_alteracoes").insert(payload);
-  button.disabled=false;button.textContent="Salvar no histórico";
-  if(error){notify("Não foi possível salvar: "+error.message,true);return;}
-  closeModal();historyByOperation=new Map();await loadData();notify("Alteração registrada no histórico.");
-});
-(async()=>{
-  const {data:{session}}=await client.auth.getSession();
-  if(session?.user) await showApp(session.user);
-})();
-</script>
-</body>
-</html>
+  if coalesce(p_dados_novos->>'descricao', '') = '' then
+    raise exception 'A descrição da alteração é obrigatória.';
+  end if;
+
+  insert into public.historico_edicoes (
+    historico_id, alterado_por, dados_anteriores, dados_novos
+  ) values (
+    p_historico_id,
+    auth.uid(),
+    to_jsonb(v_registro),
+    p_dados_novos
+  );
+
+  update public.historico_alteracoes
+  set
+    data_alteracao = (p_dados_novos->>'data_alteracao')::date,
+    descricao = p_dados_novos->>'descricao',
+    motivo = nullif(p_dados_novos->>'motivo', ''),
+    status = p_dados_novos->>'status',
+    "cronoanálise_atualizada" = coalesce((p_dados_novos->>'cronoanálise_atualizada')::boolean, false),
+    it_atualizada = coalesce((p_dados_novos->>'it_atualizada')::boolean, false),
+    video_atualizado = coalesce((p_dados_novos->>'video_atualizado')::boolean, false),
+    observacoes = nullif(p_dados_novos->>'observacoes', '')
+  where id = p_historico_id;
+end;
+$$;
+
+revoke all on function public.editar_historico_alteracao(uuid, jsonb) from public;
+grant execute on function public.editar_historico_alteracao(uuid, jsonb) to authenticated;
