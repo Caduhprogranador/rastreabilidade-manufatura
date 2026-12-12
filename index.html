@@ -250,8 +250,9 @@ textarea{resize:vertical;min-height:72px}.checks{display:flex;gap:15px;flex-wrap
 <script>
 /* Chave Publishable: pode ser usada no frontend com RLS corretamente configurada.
    Nunca inserir chave secret ou service_role neste arquivo. */
+
 const SUPABASE_URL = "https://vwengmekrfnvjcgatoqc.supabase.co";
-const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_c8oZ9v8jC8TfnDv7mRmSBQ_Em2Cu2c";
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_c8oZ9v8jC8TfnDv7mRmSBQ_Em2Cu2c3";
 const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
 
 let currentUser=null,currentProfile=null,allOperations=[],historyByOperation=new Map(),auditByHistory=new Map();
