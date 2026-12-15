@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pulse | Controle de Manpower</title>
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://cvjacmkykrhobiokzkgk.supabase.co; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'self'">
+<style>
+:root{--bg:#f4f6fa;--panel:#fff;--ink:#172238;--muted:#718096;--line:#e6ebf2;--nav:#111c30;--blue:#4263eb;--blue2:#edf1ff;--green:#15966b;--greenbg:#e8f7f0;--amber:#bd7a17;--amberbg:#fff5e4;--red:#c64c54;--redbg:#fff0f0;--shadow:0 8px 28px rgba(25,42,75,.055)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}.app{display:flex;min-height:100vh}.side{width:246px;background:var(--nav);color:#dbe4f4;padding:25px 17px;display:flex;flex-direction:column;flex-shrink:0}.brand{display:flex;align-items:center;gap:11px;padding:0 9px 32px;font-size:18px;font-weight:800}.logo{width:36px;height:36px;border-radius:11px;background:linear-gradient(135deg,#6485ff,#20bac6);display:grid;place-items:center;color:#fff;font-weight:900}.brand small{display:block;font-size:9px;color:#91a0ba;letter-spacing:1.7px;font-weight:600}.navlabel{font-size:10px;color:#7888a4;letter-spacing:1.4px;padding:12px}.nav a{display:flex;gap:12px;align-items:center;padding:11px 12px;margin:3px 0;color:#afbdd2;text-decoration:none;border-radius:9px;font-weight:600}.nav a.active,.nav a:hover{background:#253550;color:#fff}.ico{width:18px;text-align:center}.sidefoot{margin-top:auto;padding:15px 10px;border-top:1px solid #2b3850;color:#8291aa;font-size:10px}.main{flex:1;min-width:0}.top{height:70px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 32px}.crumb{color:var(--muted);font-size:12px}.crumb b{color:var(--ink)}.user{display:flex;align-items:center;gap:10px;color:#5e6b81;font-size:12px}.avatar{width:34px;height:34px;border-radius:50%;background:#e9edff;color:var(--blue);display:grid;place-items:center;font-weight:800}.content{max-width:1500px;margin:auto;padding:28px 32px 44px}.head{display:flex;justify-content:space-between;gap:18px;align-items:flex-start;margin-bottom:22px}.eyebrow{font-size:10px;color:var(--blue);font-weight:800;letter-spacing:1.5px;text-transform:uppercase}.head h1{font-size:26px;letter-spacing:-.7px;margin:5px 0}.sub{color:var(--muted);font-size:13px}.actions{display:flex;gap:9px;flex-wrap:wrap}.btn{border:1px solid var(--line);background:#fff;color:#34435d;border-radius:9px;padding:10px 14px;font-weight:700;font-size:12px;cursor:pointer}.btn.primary{background:var(--blue);border-color:var(--blue);color:#fff;box-shadow:0 5px 13px #4263eb2a}.btn:hover{filter:brightness(.97)}.notice{display:flex;gap:11px;align-items:flex-start;background:#eef3ff;border:1px solid #dce5ff;border-radius:11px;padding:12px 15px;margin-bottom:18px;color:#455778;font-size:12px}.notice b{color:#263d79}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:16px}.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}.kpi{padding:17px 18px}.kpi-top{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:12px;font-weight:650}.ki{width:31px;height:31px;border-radius:9px;display:grid;place-items:center;font-size:15px}.num{font-size:29px;font-weight:800;letter-spacing:-1px;margin:10px 0 2px}.hint{font-size:11px;color:var(--muted)}.green{color:var(--green)}.amber{color:var(--amber)}.red{color:var(--red)}.section{display:grid;grid-template-columns:1.3fr 1fr;gap:15px;margin-bottom:16px}.panelhead{padding:17px 19px 8px;display:flex;justify-content:space-between;gap:12px;align-items:flex-start}.panelhead h3{margin:0;font-size:14px}.panelhead p{margin:4px 0 0;color:var(--muted);font-size:11px}.tag{border-radius:20px;padding:4px 9px;font-size:10px;font-weight:800;white-space:nowrap}.tag.active{background:var(--amberbg);color:var(--amber)}.tag.done{background:var(--greenbg);color:var(--green)}.tag.none{background:#edf1f6;color:#68758a}.reason-list{padding:8px 19px 17px;display:grid;gap:12px}.reason-row{display:grid;grid-template-columns:minmax(100px,1fr) 2fr 28px;gap:10px;align-items:center;font-size:11px;color:#5c6980}.track{height:8px;background:#eef1f6;border-radius:20px;overflow:hidden}.track i{display:block;height:100%;background:linear-gradient(90deg,#6485ff,#4263eb);border-radius:20px}.empty{padding:28px 18px;text-align:center;color:#8995a8;font-size:12px}.statusbox{padding:18px 19px 20px}.statusline{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid #eff2f6;font-size:12px}.statusline:last-child{border:0}.statusline span{color:var(--muted)}.tablecard{margin-bottom:16px}.toolbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:10px 18px 13px}.toolbar input,.toolbar select{border:1px solid var(--line);background:#fff;border-radius:8px;padding:9px 11px;color:#4d5b72;font:inherit;font-size:11px}.toolbar input{min-width:200px}.tablewrap{overflow:auto;padding:0 18px 15px}.table{width:100%;border-collapse:collapse;white-space:nowrap}.table th{text-align:left;color:#8994a7;font-size:10px;letter-spacing:.5px;padding:11px 9px;border-bottom:1px solid var(--line)}.table td{padding:12px 9px;border-bottom:1px solid #f0f2f6;color:#536078;font-size:11px}.table tr:last-child td{border:0}.strong{font-weight:750;color:#202d44!important}.why{max-width:260px;white-space:normal;line-height:1.4}.rowactions{display:flex;gap:6px}.mini{border:1px solid var(--line);background:#fff;border-radius:7px;padding:5px 8px;font-size:10px;cursor:pointer;color:#536078}.modalbg{position:fixed;inset:0;background:#101a2b88;display:none;align-items:center;justify-content:center;padding:18px;z-index:10}.modalbg.show{display:flex}.modal{width:min(700px,100%);max-height:94vh;overflow:auto;background:#fff;border-radius:16px;padding:22px;box-shadow:0 20px 60px #101a2b44}.modal h2{margin:0 0 4px;font-size:19px}.modal>p{margin:0 0 17px;color:var(--muted);font-size:12px}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{display:grid;gap:5px}.field.full{grid-column:1/-1}.field label{font-size:11px;font-weight:700;color:#617089}.field input,.field select,.field textarea{width:100%;border:1px solid var(--line);border-radius:8px;padding:10px;font:inherit;font-size:12px;color:#34435d;background:white}.field textarea{min-height:72px;resize:vertical}.help{font-size:10px;color:#8a96a8}.modalactions{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}.toast{position:fixed;right:20px;bottom:20px;background:#17243a;color:#fff;padding:12px 16px;border-radius:10px;display:none;z-index:20;font-size:12px}.toast.show{display:block}.footer{color:#9aa4b4;font-size:10px;text-align:right;margin-top:15px}
+@media(max-width:1050px){.grid{grid-template-columns:repeat(2,1fr)}.section{grid-template-columns:1fr}}@media(max-width:700px){.side{width:60px;padding:17px 7px}.brand{padding:0 4px 25px}.brand>div:last-child,.navlabel,.nav a span:last-child,.sidefoot{display:none}.nav a{justify-content:center;padding:12px 5px}.top{height:60px;padding:0 14px}.content{padding:20px 13px}.head{display:block}.actions{margin-top:13px}.grid{gap:9px}.kpi{padding:13px}.num{font-size:24px}.toolbar input{min-width:100%;flex:1}.toolbar select{flex:1}.formgrid{grid-template-columns:1fr}.field.full{grid-column:auto}.modal{padding:17px}.user span{display:none}}@media(max-width:390px){.grid{grid-template-columns:1fr 1fr}.kpi-top{font-size:10px}.num{font-size:22px}}
+
+[hidden]{display:none!important}.login-shell{display:grid;min-height:100vh;place-items:center;padding:24px;background:radial-gradient(circle at 15% 15%,#273b61 0,transparent 43%),#111c30}.login-card{width:min(100%,420px);border:1px solid #e5eaf2;background:white;padding:35px;border-radius:22px;box-shadow:0 24px 80px #0003}.biglogo{width:52px;height:52px;font-size:27px;margin-bottom:20px}.login-card h1{font-size:24px;letter-spacing:-.6px;margin:7px 0}.login-card p{color:var(--muted);font-size:13px}.login-form{display:grid;gap:16px;margin-top:25px}.login-form .field input{font-size:14px;padding:12px}.login-form .btn{font-size:14px;padding:13px}.login-note{border-top:1px solid var(--line);padding-top:16px;margin-top:20px;color:var(--muted);font-size:12px}.error{color:var(--red)!important;min-height:16px}.connection{margin:-7px 0 12px;font-size:11px;color:var(--green);text-align:right}.connection.failed{color:var(--red)}.mp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));padding:10px 18px 18px;gap:10px}.mp-tile{padding:12px;border:1px solid var(--line);border-radius:11px;min-width:0}.mp-tile b{display:block;overflow-wrap:anywhere;margin-bottom:8px}.mp-tile .hint{margin-top:7px;overflow-wrap:anywhere}.mp-picker{border:1px solid var(--line);border-radius:9px;padding:8px;max-height:165px;overflow:auto;display:grid;gap:5px}.mp-picker label{display:flex;gap:8px;align-items:center;padding:7px 8px;border-radius:6px;background:#f7f8fc;cursor:pointer}.mp-picker input{width:auto;accent-color:var(--blue);margin:0}.catalog-form{display:flex;align-items:flex-end;gap:8px;margin-bottom:14px}.catalog-form .field{flex:1}.catalog-list{display:grid;gap:6px}.catalog-row{display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:9px;padding:10px}.catalog-row b{flex:1;overflow-wrap:anywhere}.details{display:grid;gap:10px;overflow-wrap:anywhere}.details dl{margin:0;display:grid;grid-template-columns:minmax(90px,1fr) 2fr;gap:8px 12px;font-size:12px}.details dt{font-weight:700;color:#536078}.details dd{margin:0;white-space:pre-wrap}.details pre{font-size:11px;white-space:pre-wrap;background:var(--bg);padding:12px;border-radius:8px;max-height:260px;overflow:auto}.btn:disabled,.mini:disabled{opacity:.5;cursor:not-allowed}.modalbg .modal{max-height:90vh}.statusline span{overflow-wrap:anywhere}.user span{max-width:240px;overflow:hidden;text-overflow:ellipsis}.nav a:focus-visible,.btn:focus-visible,.mini:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #4263eb;outline-offset:2px}.table td.strong{max-width:260px;white-space:normal;overflow-wrap:anywhere}.table td.why{min-width:150px}.reason-row span{overflow-wrap:anywhere}.kpi .num{overflow-wrap:anywhere}.side{position:sticky;top:0;height:100vh}.tag.done{white-space:normal}.modal h2{overflow-wrap:anywhere}@media(max-width:700px){.top{height:auto;min-height:60px;gap:6px;padding:10px}.top .crumb{font-size:10px}.user .btn{padding:6px;font-size:10px}.user .avatar{display:none}.mp-grid{grid-template-columns:1fr}.side{position:sticky}.content{padding:15px 10px}.login-card{padding:25px}.catalog-form{flex-wrap:wrap}.catalog-form .field{flex-basis:100%}}
+.mp-filters{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.mp-filters input,.mp-filters select{flex:1;min-width:120px;max-width:100%;border:1px solid var(--line);border-radius:8px;padding:9px 10px;background:#fff;color:var(--ink);font:inherit;font-size:12px}.mp-filters input{flex:2}.mp-toolbar{padding:6px 18px 8px}.mp-pager{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 18px 16px;color:var(--muted);font-size:11px}.mp-pager div{display:flex;gap:6px}.mp-picker label span{min-width:0;overflow-wrap:anywhere}.mp-picker label .hint{display:block}.mp-picker label:has(input:checked){background:var(--blue2);color:var(--blue)}.mp-tile .tag{white-space:normal;display:inline-block}.selected-summary{color:var(--blue);font-weight:700;overflow-wrap:anywhere;font-size:11px}.catalog-list{max-height:50vh;overflow:auto}.catalog-row small{font-weight:400;display:block;color:var(--muted)}.mp-metadata-note{font-size:11px;color:var(--muted);margin:5px 0 0}@media(max-width:700px){.mp-filters input,.mp-filters select{min-width:100%;width:100%}.mp-pager{flex-wrap:wrap}}
+
+/* Filtro múltiplo de modelos e busca dedicada */
+.mp-search-field{flex:1 0 100%;display:grid;gap:5px;min-width:0}
+.mp-search-field label{font-size:11px;font-weight:700;color:#536078}
+.mp-search-field input{width:100%;min-width:0;flex:none;background:#fff;padding:11px 12px!important}
+.model-select{position:relative;flex:1.25;min-width:150px;width:100%;max-width:100%;font-size:12px}
+.model-select summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:8px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);min-height:38px;padding:9px 12px;cursor:pointer;white-space:nowrap}
+.model-select summary::-webkit-details-marker{display:none}
+.model-select summary span{overflow:hidden;text-overflow:ellipsis;min-width:0;font-weight:550}
+.model-select summary:after{content:"⌄";color:var(--muted);font-size:16px;line-height:1}
+.model-select[open] summary{border-color:var(--blue);box-shadow:0 0 0 2px #4263eb20}
+.model-select[open] summary:after{content:"⌃"}
+.model-panel{position:absolute;top:calc(100% + 5px);right:0;z-index:30;min-width:270px;width:max(100%,270px);max-width:360px;background:white;border:1px solid #dfe5ee;border-radius:10px;padding:10px;box-shadow:0 10px 30px #17223826}
+.model-panel-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 7px;color:var(--ink);font-size:11px}
+.model-reset{white-space:nowrap;color:var(--blue);border-color:#cdd8ff}
+.model-choices{max-height:228px;overflow:auto;display:grid;gap:3px}
+.model-choices label{display:flex!important;align-items:center;gap:8px;cursor:pointer;padding:7px 9px;border-radius:6px;font-weight:500;color:#39485e;background:#f6f8fc;font-size:12px}
+.model-choices label:has(input:checked){background:#e9edff;color:#3154cc;font-weight:700}
+.model-choices label input{width:auto!important;min-width:unset!important;max-width:unset!important;flex:none!important;margin:0;accent-color:var(--blue)}
+.model-choices .model-empty{padding:10px;color:var(--muted);font-size:11px}
+.model-panel-help{font-size:10px!important;color:var(--muted);margin:8px 0 0!important;line-height:1.4}
+.mp-model-selected{font-size:11px;overflow-wrap:anywhere;color:#51638d;padding-top:3px}
+.mp-filters .model-select{align-self:stretch}
+@media(max-width:700px){.model-select{flex:1 0 100%;min-width:100%}.model-panel{min-width:0;width:100%;max-width:100%}}
+
+/* Áreas de histórico: leitura, filtros e comparação */
+.history-card{overflow:hidden;margin-bottom:20px;scroll-margin-top:18px}
+.history-heading{padding:20px 21px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.history-heading-main{display:flex;align-items:center;gap:12px;min-width:0}
+.history-icon{width:42px;height:42px;flex:0 0 42px;display:grid;place-items:center;border-radius:12px;font-size:21px;font-weight:800;background:#edf1ff;color:#4263eb}
+.audit-icon{background:#eef8f7;color:#15866f}.history-heading h3{font-size:16px;line-height:1.3;margin:2px 0 2px;color:var(--ink)}
+.history-heading p{margin:0;color:var(--muted);font-size:11px}.history-kicker{font-size:9px;letter-spacing:1.15px;color:#8793a7;font-weight:750}
+.history-total{flex-shrink:0;white-space:nowrap;background:#eef2ff;color:#3c55bd;padding:6px 10px;border-radius:7px;font-weight:750;font-size:11px}
+.history-filterbox{margin:0 18px 14px;border:1px solid #e3e9f2;background:#f8fafc;border-radius:11px;padding:13px}
+.history-filter-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:12px;font-size:12px}
+.history-filter-top b{display:block;margin-bottom:2px}.history-filter-top .hint{display:block;line-height:1.4}
+.history-filter-top button{white-space:nowrap;background:white}
+.history-filter-grid{display:grid;grid-template-columns:minmax(155px,1.4fr) repeat(3,minmax(110px,1fr));gap:10px}
+.history-field{display:grid;gap:4px;min-width:0}.history-field label{font-size:10px;color:#5a6880;font-weight:750}
+.history-field input,.history-field select,.history-page-size select{border:1px solid #dfe5ee;background:white;color:#34435d;padding:9px 10px;min-height:36px;width:100%;min-width:0;max-width:100%;border-radius:7px;font:inherit;font-size:11px;outline:none}
+.history-field input:focus,.history-field select:focus{border-color:#4263eb;box-shadow:0 0 0 2px #4263eb18}
+.audit-filter-grid{grid-template-columns:minmax(190px,1.5fr) repeat(2,minmax(130px,1fr))}
+.history-list-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 20px 12px}
+.history-list-caption{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:11px;color:#66758a}
+.history-indicator{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}.history-indicator i{width:7px;height:7px;border-radius:50%;background:#d59c32}
+.history-indicator.green-indicator i{background:#15966b}.history-indicator b{color:#303f59}.history-total-sub{font-weight:700;color:#536078}
+.history-page-size{display:flex;align-items:center;gap:6px;font-size:11px;color:#65748a;white-space:nowrap}
+.history-page-size select{width:65px;min-height:30px;padding:5px 6px}
+.history-tablewrap{padding:0 18px!important;overflow-x:auto}.history-table{white-space:normal;table-layout:auto;width:100%;border-collapse:separate;border-spacing:0}
+.history-table thead th{background:#f1f4f9;color:#66768d;font-size:9px;letter-spacing:.7px;white-space:nowrap;padding:10px 11px!important;border-top:1px solid #e5eaf2;border-bottom:1px solid #e5eaf2}
+.history-table thead th:first-child{border-radius:8px 0 0 8px}.history-table thead th:last-child{border-radius:0 8px 8px 0}
+.history-table td{white-space:normal;font-size:11px;vertical-align:top;padding:13px 11px!important;line-height:1.45;overflow-wrap:anywhere;border-bottom:1px solid #edf0f5!important;color:#4b5970}
+.history-table tr:hover td{background:#fbfcfe}.history-table td .hint{display:block;font-size:10px;margin-top:4px;color:#7f8ba0;overflow-wrap:anywhere}
+.history-table td.empty{text-align:center;padding:24px!important}.history-table .h-date{font-variant-numeric:tabular-nums;white-space:nowrap;color:#34435d;font-weight:750}
+.h-primary{display:block;color:#26344b;font-weight:750}.h-why{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;max-height:3.1em;color:#718096;margin-top:4px;line-height:1.45;overflow-wrap:anywhere}
+.h-mp-tags{display:flex;gap:4px;flex-wrap:wrap;max-width:245px}.h-mp-tag{display:inline-flex;border-radius:5px;padding:3px 6px;background:#eef2ff;color:#3d5ab6;font-size:10px;line-height:1.1;font-weight:750;white-space:normal;overflow-wrap:anywhere}
+.h-more{background:#f0f2f6;color:#68768a}.h-people{font-size:10px;color:#7b879a;margin-top:5px}.history-table .history-actions{display:flex;align-items:center;gap:5px;flex-wrap:wrap;min-width:94px}
+.history-actions .mini{padding:6px 8px;white-space:nowrap;font-weight:650;font-size:10px}
+.history-view{color:#3456cb!important;border-color:#cdd8ff!important;background:#f3f5ff!important}
+.history-delete{color:#b54a55!important}.history-table .tag{white-space:nowrap;display:inline-flex;align-items:center}
+.event-tag{display:inline-flex;align-items:center;gap:5px;font-size:10px;font-weight:750;white-space:nowrap;padding:4px 8px;border-radius:20px}
+.event-tag:before{content:"";width:6px;height:6px;background:currentColor;border-radius:100%}.event-insert{background:#e7f7ee;color:#16845e}.event-update{background:#edf1ff;color:#3f5cce}.event-delete{background:#fff0f0;color:#ba4650}.event-other{background:#edf1f6;color:#68758a}
+.history-pagination{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 20px 18px;font-size:11px;color:#748197}
+.history-pagination>div{display:flex;align-items:center;gap:8px}.page-number{color:#536078;font-weight:700;white-space:nowrap}
+.history-detail-modal{width:min(800px,100%)!important}
+.history-detail-modal h2{margin-bottom:14px}.history-detail-modal .details{gap:14px}
+.detail-overview{display:grid;grid-template-columns:minmax(95px,1fr) 2fr minmax(95px,1fr);gap:12px;padding:13px 15px;border:1px solid var(--line);border-radius:10px;background:#f7f9fc}
+.detail-overview>div{min-width:0}.detail-overview small,.detail-grid small{display:block;color:#718096;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;margin-bottom:5px}
+.detail-overview b,.detail-grid b{display:block;color:#26344b;font-size:12px;overflow-wrap:anywhere}.detail-section{border:1px solid var(--line);border-radius:10px;padding:13px 15px}
+.detail-section h3{font-size:13px;margin:0 0 12px;color:#26344b}
+.detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px 18px}.detail-value{min-width:0}.detail-value.full{grid-column:1/-1}
+.detail-value>div{white-space:pre-wrap;overflow-wrap:anywhere;color:#34435d;font-size:12px;line-height:1.55}
+.audit-overview{display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:9px;padding:13px;border-radius:10px;background:#f7f9fc;border:1px solid var(--line)}
+.audit-overview strong{display:block;font-size:13px;color:#26344b}.audit-overview .hint{margin-top:4px;display:block;overflow-wrap:anywhere}
+.diff-heading{display:grid;grid-template-columns:1fr 1fr;gap:10px;font-size:11px;font-weight:750;color:#596980}
+.diff-rows{display:grid;gap:10px}.diff-row{border:1px solid var(--line);border-radius:9px;overflow:hidden}
+.diff-field-name{background:#f5f7fb;padding:8px 11px;font-size:11px;font-weight:750;color:#46556e}
+.diff-values{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:#e6ebf2}
+.diff-before,.diff-after{background:#fff7f7;padding:11px;font-size:12px;color:#88424b;white-space:pre-wrap;overflow-wrap:anywhere;min-width:0}
+.diff-after{background:#f4fbf7;color:#21744f}.diff-value-label{display:block;color:#7d879a;font-size:9px;font-weight:800;text-transform:uppercase;letter-spacing:.6px;margin-bottom:5px}
+.technical-data{border:1px solid var(--line);border-radius:9px;padding:12px;color:#65748a;font-size:11px}
+.technical-data summary{cursor:pointer;font-weight:700}.technical-data pre{margin:8px 0 0}.detail-empty{font-size:12px;color:var(--muted);padding:12px 0}
+@media(max-width:1050px){.history-filter-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.history-search{grid-column:span 2}.history-table{min-width:710px}}
+@media(max-width:760px){.history-heading{padding:15px 12px;align-items:flex-start}.history-heading h3{font-size:14px}.history-heading-main{gap:8px}.history-icon{width:32px;height:32px;flex-basis:32px;border-radius:9px;font-size:16px}.history-heading p{font-size:10px}.history-kicker{font-size:8px}.history-total{padding:5px 7px;font-size:9px}.history-filterbox{margin:0 10px 11px;padding:10px}.history-filter-grid{grid-template-columns:1fr}.history-search{grid-column:auto}.history-list-head{padding:0 12px 10px}.history-list-caption{gap:7px;font-size:10px}.history-tablewrap{padding:0 10px!important;overflow:visible}.history-table{min-width:0!important;display:block}.history-table thead{display:none}.history-table tbody{display:block}.history-table tr{display:block;margin-bottom:9px;border:1px solid #e3e9f2;border-radius:9px;background:#fff;padding:8px 10px}.history-table td{display:grid;grid-template-columns:minmax(85px,36%) 1fr;gap:7px;padding:7px 0!important;border:none!important;align-items:start}.history-table td:before{content:attr(data-label);font-size:10px;font-weight:750;color:#75839a;line-height:1.4}.history-table td.empty{display:block}.history-table td.empty:before{display:none}.history-table td>*{min-width:0}.history-table td>.h-primary{grid-column:2}.history-table td .h-why{grid-column:2}.history-table td .hint{grid-column:2}.history-table .tag{justify-self:start;white-space:normal}.history-pagination{padding:10px 12px 14px;flex-wrap:wrap}.history-pagination>div{gap:6px}.history-refresh{font-size:10px;padding:7px 8px}.detail-overview{grid-template-columns:1fr;gap:10px}.detail-grid{grid-template-columns:1fr}.diff-values{grid-template-columns:1fr}.diff-heading{display:none}}
+/* Navegação por páginas do painel */
+.view-panel[hidden]{display:none!important}
+.nav a[aria-current="page"]{background:#253550;color:#fff}
+.nav a[aria-current="page"] .ico{color:#92aaff}
+#motivos{margin-bottom:16px}
+#motivos .reason-list{padding:16px 20px 24px;gap:18px}
+#motivos .reason-row{grid-template-columns:minmax(150px,1fr) minmax(85px,2fr) 32px;font-size:13px}
+#motivos .track{height:11px}
+#registrar{padding:22px;max-width:950px}
+#registrar .formgrid{gap:16px}
+#registrar .mp-picker{max-height:250px}
+#registrar .field label{font-size:12px}
+#registrar .field input,#registrar .field select,#registrar .field textarea{font-size:13px}
+#registrar>p{color:var(--muted);margin:0 0 18px}
+@media(max-width:700px){#registrar{padding:15px}#motivos .reason-row{grid-template-columns:minmax(85px,1fr) 1fr 25px;font-size:11px}}
+/* Checklist de documentação do balanceamento */
+.doc-checklist{margin:0;padding:14px 15px 15px;border:1px solid #dfe5ee;border-radius:10px;background:#f8fafc;min-width:0}
+.doc-checklist legend{padding:0 6px;color:#34435d;font-size:12px;font-weight:750}
+.doc-checklist-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.doc-checklist-head .help{font-size:11px;color:#65748a}
+.doc-progress{font-size:11px;font-weight:750;white-space:nowrap;background:#eaf0ff;color:#3d5ab6;border-radius:6px;padding:4px 8px}
+.doc-progress.complete{color:var(--green);background:var(--greenbg)}
+.doc-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.doc-option{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid #dfe5ee;border-radius:9px;padding:12px;cursor:pointer;min-width:0}
+.doc-option input{width:17px!important;height:17px;flex:none;margin:0;padding:0!important;accent-color:var(--green)}
+.doc-option span{min-width:0}
+.doc-option strong{display:block;color:#34435d;font-size:12px;overflow-wrap:anywhere}
+.doc-option small{display:block;color:var(--muted);font-size:10px;font-weight:500;margin-top:2px}
+.doc-option:has(input:checked){background:var(--greenbg);border-color:#a4d9c4}
+.doc-option:has(input:checked) small{color:var(--green)}
+.doc-history{display:inline-block;margin-top:5px;font-size:10px;color:#718096;font-weight:650}
+.doc-history.complete{color:var(--green)}
+@media(max-width:700px){.doc-options{grid-template-columns:1fr}.doc-checklist{padding:11px}}
+</style>
+</head>
+<body>
+<div id="login" class="login-shell"><div class="login-card"><div class="logo biglogo">P</div><div class="eyebrow">PULSE • ACESSO AUTORIZADO</div><h1>Controle de Manpower</h1><p>Entre com seu e-mail e senha para acessar o painel compartilhado.</p><form id="loginForm" class="login-form"><div class="field"><label for="email">E-mail</label><input id="email" type="email" autocomplete="username" required placeholder="nome@empresa.com"></div><div class="field"><label for="password">Senha</label><input id="password" type="password" autocomplete="current-password" required placeholder="Sua senha"></div><button class="btn primary" id="loginBtn" type="submit">Entrar</button></form><p id="loginError" role="alert" class="error"></p><div class="login-note">Não possui acesso? Solicite ao administrador do sistema.</div></div></div>
+<div class="app" id="app" hidden>
+<aside class="side">
+ <div class="brand"><div class="logo">P</div><div>pulse<small>CONTROLE OPERACIONAL</small></div></div>
+ <div class="navlabel">ACOMPANHAMENTO</div>
+ <nav class="nav">
+  <a class="active" aria-current="page" data-nav="visao" href="#visao" title="Visão geral" aria-label="Visão geral"><span class="ico">▦</span><span>Visão geral</span></a>
+  <a data-nav="historico" href="#historico" title="Balanceamentos" aria-label="Balanceamentos"><span class="ico">◷</span><span>Balanceamentos</span></a>
+  <a data-admin data-nav="auditSection" href="#auditSection" title="Alterações" aria-label="Alterações"><span class="ico">▤</span><span>Alterações</span></a>
+  <a data-nav="motivos" href="#motivos" title="Motivos" aria-label="Motivos"><span class="ico">◎</span><span>Motivos</span></a>
+ </nav>
+ <div class="navlabel">GESTÃO</div>
+ <nav class="nav"><a data-editor data-nav="registrar" href="#registrar" title="Registrar balanceamento" aria-label="Registrar balanceamento"><span class="ico">＋</span><span>Registrar balanceamento</span></a></nav>
+ <div class="sidefoot">PULSE • MANPOWER<br>Banco compartilhado · Supabase</div>
+</aside>
+<main class="main">
+ <header class="top"><div class="crumb">Operações / <b id="pageCrumb">Visão geral</b></div><div class="user"><span id="userInfo">—</span><button class="btn" onclick="openPassword()">Alterar senha</button><button class="btn" onclick="logout()">Sair</button><div class="avatar">OP</div></div></header>
+ <div class="content">
+  <div class="head"><div><div class="eyebrow">Monitoramento de mão de obra</div><h1 id="pageTitle">Balanceamento de Manpower</h1><div class="sub" id="pageSubtitle">Identifique quando o quadro de pessoas está em balanceamento, entenda o motivo e mantenha o histórico das decisões.</div></div><div class="actions"><button data-admin class="btn" onclick="manageManpowers()">⚙ Gerenciar Manpowers</button><button class="btn" onclick="refreshDashboard(true)">↻ Atualizar</button><button class="btn" onclick="exportCSV()">⇩ Exportar histórico</button><button data-editor id="newRecordBtn" class="btn primary" onclick="openModal()">＋ Registrar balanceamento</button></div></div>
+  <div class="notice" id="overviewNotice"><span>ⓘ</span><div><b>Como funciona:</b> registre cada movimentação ou estudo de balanceamento, informe o motivo e explique por que a ação está sendo realizada. O painel separa os casos em andamento dos concluídos. Os registros são compartilhados entre todos os usuários autorizados. Cadastre os nomes oficiais em “Gerenciar Manpowers”.</div></div><div id="connection" role="status" class="connection">Conectando ao banco de dados…</div>
+  <div class="view-panel" id="visao"><section class="grid">
+   <div class="card kpi"><div class="kpi-top">Balanceamentos em andamento <span class="ki" style="background:var(--amberbg);color:var(--amber)">↔</span></div><div class="num amber" id="activeCount">0</div><div class="hint">Casos ainda não concluídos</div></div>
+   <div class="card kpi"><div class="kpi-top">Concluídos no histórico <span class="ki" style="background:var(--greenbg);color:var(--green)">✓</span></div><div class="num green" id="doneCount">0</div><div class="hint">Balanceamentos finalizados</div></div>
+   <div class="card kpi"><div class="kpi-top">Pessoas envolvidas <span class="ki" style="background:var(--blue2);color:var(--blue)">♙</span></div><div class="num" id="peopleCount">0</div><div class="hint">Soma das pessoas envolvidas nos registros</div></div>
+   <div class="card kpi"><div class="kpi-top">Motivo mais frequente <span class="ki" style="background:#f0edff;color:#7554c8">◎</span></div><div class="num" id="topReason" style="font-size:19px;margin-top:16px">—</div><div class="hint">Com base nos registros cadastrados</div></div>
+  </section>
+  <section style="margin-bottom:16px">
+   <div class="card"><div class="panelhead"><div><h3>Situação atual</h3><p>Resumo do acompanhamento do manpower</p></div></div><div class="statusbox"><div class="statusline"><b>Em balanceamento</b><strong class="amber" id="statusActive">0</strong></div><div class="statusline"><b>Concluído</b><strong class="green" id="statusDone">0</strong></div><div class="statusline"><b>Manpowers envolvidos</b><strong id="sectorCount">0</strong></div><div class="statusline"><b>Último registro</b><span id="lastRecord">Nenhum</span></div></div></div>
+  </section>
+  <section class="card tablecard" id="manpowerStatus">
+   <div class="panelhead"><div><h3>Status por Manpower</h3><p>Identifique quem está passando por um balanceamento neste momento.</p></div><span id="mpSummary" class="tag none">—</span></div>
+   <div class="mp-toolbar"><div class="mp-filters"><input id="mpStatusSearch" placeholder="Buscar Manpower, estação ou posição…" aria-label="Buscar Manpower no painel" oninput="statusPage=0;renderMPStatus()"><select id="mpStatusLine" aria-label="Filtrar linha" onchange="statusPage=0;renderMPStatus()"><option value="">Todas as linhas</option></select><details class="model-select" id="mpStatusModel"><summary aria-label="Filtrar modelos de veículos"><span id="mpStatusModelSummary">Todos os modelos</span></summary><div class="model-panel"><div class="model-panel-head"><strong>Selecione os modelos</strong><button type="button" class="mini model-reset" onclick="clearModelSelection('mpStatus')">Todos / limpar</button></div><div id="mpStatusModelChoices" role="group" aria-label="Filtrar modelos de veículos" class="model-choices"></div><p class="model-panel-help">Marque quantos modelos desejar. Sem seleção, aparecem todos.</p></div></details><select id="mpStatusFilter" aria-label="Filtrar situação" onchange="statusPage=0;renderMPStatus()"><option value="">Todos os status</option><option value="active">Em balanceamento</option><option value="inactive">Sem balanceamento</option></select></div><div id="mpStatusModelSelected" class="mp-model-selected" hidden></div><div id="metadataNote" class="mp-metadata-note"></div></div>
+   <div id="mpStatusList" class="mp-grid"></div>
+   <div class="mp-pager"><span id="mpPageLabel"></span><div><button class="btn" id="mpPrev" onclick="statusPage--;renderMPStatus()" type="button">← Anterior</button><button class="btn" id="mpNext" onclick="statusPage++;renderMPStatus()" type="button">Próximo →</button></div></div>
+  </section>
+  </div>
+  <section class="card view-panel" id="motivos" hidden><div class="panelhead"><div><h3>Por que o balanceamento está sendo realizado?</h3><p>Distribuição dos motivos informados nos registros</p></div><span class="tag none" id="reasonTotal">0 registros</span></div><div class="reason-list" id="reasonChart"><div class="empty">Ainda não há registros. Ao cadastrar balanceamentos, os motivos aparecerão aqui.</div></div></section>
+  <section class="card tablecard history-card view-panel" id="historico" hidden>
+   <div class="history-heading"><div class="history-heading-main"><span class="history-icon balance-icon" aria-hidden="true">↔</span><div><div class="history-kicker">ACOMPANHAMENTO OPERACIONAL</div><h3>Histórico de balanceamento</h3><p>Consulte os registros, motivos e responsáveis por cada ação.</p></div></div><span class="history-total" id="recordCount">0 registros</span></div>
+   <div class="history-filterbox">
+    <div class="history-filter-top"><div><b>Filtrar registros</b><span class="hint">Combine os filtros para localizar um balanceamento.</span></div><button class="mini" type="button" onclick="resetHistoryFilters()">Limpar filtros</button></div>
+    <div class="history-filter-grid">
+     <div class="history-field history-search"><label for="search">Buscar</label><input id="search" type="search" autocomplete="off" placeholder="Manpower, motivo ou responsável…" oninput="applyHistoryFilters()"></div>
+     <div class="history-field"><label for="statusFilter">Status</label><select id="statusFilter" onchange="applyHistoryFilters()"><option value="Todos">Todos os status</option><option>Em andamento</option><option>Concluído</option></select></div>
+     <div class="history-field"><label for="manpowerFilter">Manpower</label><select id="manpowerFilter" onchange="applyHistoryFilters()"><option value="Todos">Todos os Manpowers</option></select></div>
+     <div class="history-field"><label for="reasonFilter">Motivo</label><select id="reasonFilter" onchange="applyHistoryFilters()"><option value="Todos">Todos os motivos</option></select></div>
+     <div class="history-field"><label for="historyFrom">Data inicial</label><input id="historyFrom" type="date" onchange="applyHistoryFilters()"></div>
+     <div class="history-field"><label for="historyTo">Data final</label><input id="historyTo" type="date" onchange="applyHistoryFilters()"></div>
+     <div class="history-field"><label for="historySort">Ordenação</label><select id="historySort" onchange="applyHistoryFilters()"><option value="recent">Mais recentes</option><option value="oldest">Mais antigos</option><option value="updated">Última alteração</option></select></div>
+    </div>
+   </div>
+   <div class="history-list-head"><div class="history-list-caption"><span class="history-indicator amber-indicator"><i></i><b id="historyInProgress">0</b> em andamento</span><span class="history-indicator green-indicator"><i></i><b id="historyCompleted">0</b> concluídos</span></div><label class="history-page-size" for="historySize">Exibir <select id="historySize" onchange="applyHistoryFilters()"><option value="10">10</option><option value="20">20</option><option value="50">50</option></select></label></div>
+   <div class="tablewrap history-tablewrap"><table class="table history-table balance-table"><thead><tr><th>DATA / TURNO</th><th>MANPOWERS</th><th>STATUS</th><th>MOTIVO E JUSTIFICATIVA</th><th>RESPONSÁVEL</th><th>AÇÕES</th></tr></thead><tbody id="historyRows"><tr><td colspan="6" class="empty">Nenhum balanceamento registrado.</td></tr></tbody></table></div>
+   <div class="history-pagination"><span id="historyPageLabel">0 registros</span><div><button class="mini" id="historyPrev" type="button" onclick="historyPage--;renderHistory()">← Anterior</button><span class="page-number" id="historyPageNumber">1 / 1</span><button class="mini" id="historyNext" type="button" onclick="historyPage++;renderHistory()">Próximo →</button></div></div>
+  </section>
+  <section data-admin id="auditSection" class="card tablecard history-card view-panel" hidden>
+   <div class="history-heading"><div class="history-heading-main"><span class="history-icon audit-icon" aria-hidden="true">◷</span><div><div class="history-kicker">RASTREABILIDADE · ADMINISTRADOR</div><h3>Histórico de alterações</h3><p>Acompanhe quem criou, atualizou ou excluiu um registro.</p></div></div><button class="btn history-refresh" type="button" onclick="loadAudit()">↻ Atualizar</button></div>
+   <div class="history-filterbox">
+    <div class="history-filter-top"><div><b>Filtrar alterações</b><span class="hint">Últimas 100 ações do servidor. O filtro se aplica a essas ações.</span></div><button class="mini" type="button" onclick="resetAuditFilters()">Limpar filtros</button></div>
+    <div class="history-filter-grid audit-filter-grid">
+     <div class="history-field history-search"><label for="auditSearch">Buscar</label><input id="auditSearch" type="search" placeholder="Usuário, Manpower ou alteração…" autocomplete="off" oninput="applyAuditFilters()"></div>
+     <div class="history-field"><label for="auditEntityFilter">Tipo de registro</label><select id="auditEntityFilter" onchange="applyAuditFilters()"><option value="">Todos os tipos</option><option value="mp_records">Balanceamentos</option><option value="mp_catalog">Cadastro de Manpowers</option></select></div>
+     <div class="history-field"><label for="auditEventFilter">Ação</label><select id="auditEventFilter" onchange="applyAuditFilters()"><option value="">Todas as ações</option><option value="INSERT">Criação</option><option value="UPDATE">Atualização</option><option value="DELETE">Exclusão</option></select></div>
+     <div class="history-field"><label for="auditFrom">Data inicial</label><input id="auditFrom" type="date" onchange="applyAuditFilters()"></div>
+     <div class="history-field"><label for="auditTo">Data final</label><input id="auditTo" type="date" onchange="applyAuditFilters()"></div>
+    </div>
+   </div>
+   <div class="history-list-head"><div class="history-list-caption"><span class="history-total-sub" id="auditCount">0 alterações</span></div><label class="history-page-size" for="auditSize">Exibir <select id="auditSize" onchange="applyAuditFilters()"><option value="10">10</option><option value="20">20</option><option value="50">50</option></select></label></div>
+   <div class="tablewrap history-tablewrap"><table class="table history-table audit-table"><thead><tr><th>DATA / HORA</th><th>USUÁRIO</th><th>AÇÃO</th><th>REGISTRO E ALTERAÇÕES</th><th>DETALHES</th></tr></thead><tbody id="auditRows"><tr><td colspan="5" class="empty">Carregando alterações…</td></tr></tbody></table></div>
+   <div class="history-pagination"><span id="auditPageLabel">0 alterações</span><div><button class="mini" id="auditPrev" type="button" onclick="auditPage--;renderAudit()">← Anterior</button><span class="page-number" id="auditPageNumber">1 / 1</span><button class="mini" id="auditNext" type="button" onclick="auditPage++;renderAudit()">Próximo →</button></div></div>
+  </section>
+<section class="card view-panel" id="registrar" hidden>
+ <h2 id="modalTitle" hidden>Registrar balanceamento</h2><p>Preencha os dados para identificar a necessidade, a justificativa e o andamento da ação.</p>
+ <input type="hidden" id="editId">
+ <div class="formgrid">
+  <div class="field"><label>Data do balanceamento *</label><input id="date" type="date" required></div>
+  <div class="field"><label>Status *</label><select id="status"><option>Em andamento</option><option>Concluído</option></select></div>
+  <div class="field full"><label>Manpower(s) envolvidos *</label><div class="mp-filters"><div class="mp-search-field"><label for="mpPickerSearch">Buscar Manpower</label><input id="mpPickerSearch" aria-label="Digite o código do Manpower ou estação" placeholder="Digite o código do Manpower, estação ou posição…" type="search" autocomplete="off" oninput="renderPicker()"></div><select id="mpPickerLine" aria-label="Linha do Manpower" onchange="renderPicker()"><option value="">Todas as linhas</option></select><details class="model-select" id="mpPickerModel"><summary aria-label="Selecionar modelos de veículo"><span id="mpPickerModelSummary">Todos os modelos</span></summary><div class="model-panel"><div class="model-panel-head"><strong>Selecione os modelos</strong><button type="button" class="mini model-reset" onclick="clearModelSelection('mpPicker')">Todos / limpar</button></div><div id="mpPickerModelChoices" role="group" aria-label="Selecionar modelos de veículo" class="model-choices"></div><p class="model-panel-help">Marque quantos modelos desejar. Sem seleção, aparecem todos.</p></div></details></div><div id="mpPickerModelSelected" class="mp-model-selected" hidden></div><div id="mpSelected" class="selected-summary"></div><div id="manpowers" class="mp-picker" role="group" aria-label="Selecione os Manpowers"></div><span class="help">Selecione o código oficial. Os modelos marcados filtram a lista; o balanceamento continua registrado pelo código do Manpower.</span></div>
+  <div class="field"><label>Turno</label><select id="shift"><option>Não informado</option><option>1º turno</option><option>2º turno</option><option>3º turno</option><option>Comercial</option></select></div>
+  <div class="field"><label>Motivo principal *</label><select id="reason"><option value="">Selecione o motivo</option><option>Demanda / volume de produção</option><option>Gargalo ou sobrecarga</option><option>Ociosidade / baixa utilização</option><option>Falta ou afastamento de pessoas</option><option>Alteração de processo ou produto</option><option>Melhoria de produtividade</option><option>Qualidade / retrabalho</option><option>Projeto ou teste</option><option>Outro</option></select></div>
+  <div class="field"><label>Quantidade de pessoas envolvidas *</label><input id="people" type="number" min="1" step="1" placeholder="Ex.: 3"></div>
+  <div class="field full"><label>Por que o balanceamento está sendo realizado? *</label><textarea id="why" placeholder="Explique a situação que gerou a necessidade. Ex.: aumento de demanda na linha, com sobrecarga em uma operação e ociosidade em outra."></textarea><span class="help">Descreva a causa e o objetivo esperado. Evite registrar apenas “ajuste de mão de obra”.</span></div>
+  <div class="field full"><label>O que será feito / movimentação planejada</label><textarea id="action" placeholder="Ex.: transferir 1 pessoa da operação A para apoiar a operação B; redistribuir atividades entre postos."></textarea></div>
+  <div class="field"><label>Responsável pelo acompanhamento</label><input id="owner" placeholder="Nome do responsável"></div>
+  <div class="field"><label>Data prevista para conclusão</label><input id="due" type="date"></div>
+  <fieldset class="field full doc-checklist">
+   <legend>Atualização de documentações</legend>
+   <div class="doc-checklist-head"><span class="help">Marque as documentações que já foram atualizadas. As não marcadas ficam como não confirmadas.</span><span id="docProgress" class="doc-progress" role="status" aria-live="polite">0 de 3 atualizadas</span></div>
+   <div class="doc-options">
+    <label class="doc-option"><input type="checkbox" id="docIt" onchange="updateDocChecklist()"><span><strong>IT</strong><small id="docItStatus">Não confirmada</small></span></label>
+    <label class="doc-option"><input type="checkbox" id="docCrono" onchange="updateDocChecklist()"><span><strong>Cronoanálise</strong><small id="docCronoStatus">Não confirmada</small></span></label>
+    <label class="doc-option"><input type="checkbox" id="docVideos" onchange="updateDocChecklist()"><span><strong>Vídeos</strong><small id="docVideosStatus">Não confirmada</small></span></label>
+   </div>
+  </fieldset>
+  <div class="field full"><label>Resultado / observações</label><textarea id="result" placeholder="Registre o resultado após a ação, ganhos observados ou pendências."></textarea></div>
+ </div>
+ <div class="modalactions"><button class="btn" onclick="closeModal()">Cancelar</button><button id="saveBtn" class="btn primary" onclick="saveRecord()">Salvar registro</button></div>
+</section>
+   <div class="footer">Registros centralizados no Supabase. Exporte periodicamente uma cópia do histórico em local autorizado.</div>
+ </div>
+</main>
+</div>
+<div class="modalbg" id="catalogModal"><div class="modal"><h2>Gerenciar Manpowers</h2><p>Cadastre os nomes oficiais uma única vez. Desativar um Manpower mantém seus registros antigos.</p><form id="catalogForm" class="catalog-form"><div class="field"><label for="catalogName">Nome oficial</label><input id="catalogName" maxlength="120" placeholder="Ex.: MP 01" required></div><button class="btn primary" type="submit">Adicionar</button></form><div class="mp-filters" style="margin-bottom:10px"><input id="mpCatalogSearch" placeholder="Buscar código, linha, estação…" aria-label="Buscar no cadastro de Manpowers" oninput="renderCatalog()"></div><div id="catalogList" class="catalog-list"></div><div class="modalactions"><button class="btn" onclick="hideModal('catalogModal')">Fechar</button></div></div></div>
+<div class="modalbg" id="detailsModal"><div class="modal history-detail-modal"><h2 id="detailTitle">Detalhes</h2><div id="detailBody" class="details"></div><div class="modalactions"><button class="btn" onclick="hideModal('detailsModal')">Fechar</button></div></div></div>
+<div class="modalbg" id="passwordModal"><div class="modal"><h2>Alterar senha</h2><p>Escolha uma nova senha forte, única e com pelo menos 12 caracteres.</p><form id="passwordForm"><div class="field"><label for="newPassword">Nova senha</label><input id="newPassword" type="password" autocomplete="new-password" minlength="12" required></div><div class="modalactions"><button class="btn" type="button" onclick="hideModal('passwordModal')">Cancelar</button><button class="btn primary" type="submit">Salvar senha</button></div></form></div></div>
+<div class="toast" id="toast" role="status"></div>
+<script>
+'use strict';
+const URL_SB = 'https://cvjacmkykrhobiokzkgk.supabase.co';
+const PUBLIC_KEY = 'sb_publishable_HbXGSbKwR7SiouevzW2Zjg_nyKGAQif';
+const STORAGE = 'pulse_manpower_auth_v2';
+const $ = id => document.getElementById(id);
+const esc = v => String(v ?? '').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const safeId = id => /^[0-9a-f-]{36}$/i.test(id) ? id : '';
+let session=null, role=null, records=[], catalog=[], audit=[], refreshPromise=null, loading=false, epoch=0, editVersion=null, toastTimer;
+let validations=[], validationMap=new Map(), metadataState='not_loaded', statusPage=0, picked=new Set();
+let availableModels=[], modelSelections={mpStatus:new Set(),mpPicker:new Set()};
+let historyPage=0,auditPage=0,auditState="idle",auditFetch=0;
+let currentView='visao',returnView='visao';
+const viewInfo={
+ visao:['Visão geral','Balanceamento de Manpower','Identifique quando o quadro de pessoas está em balanceamento, entenda o motivo e mantenha o histórico das decisões.'],
+ historico:['Balanceamentos','Histórico de balanceamento','Consulte e acompanhe os registros de balanceamento.'],
+ auditSection:['Alterações','Histórico de alterações','Consulte a rastreabilidade das alterações realizadas.'],
+ motivos:['Motivos','Motivos de balanceamento','Acompanhe a distribuição dos motivos informados nos registros.'],
+ registrar:['Registrar balanceamento','Registrar balanceamento','Informe os dados do balanceamento.']
+};
+function permittedView(view){return Object.hasOwn(viewInfo,view)&&(view!=='auditSection'||canAdmin())&&(view!=='registrar'||canEdit())}
+function navigate(view,scroll=true){
+ if(!permittedView(view))view='visao';
+ currentView=view;
+ document.querySelectorAll('.view-panel').forEach(el=>el.hidden=el.id!==view);
+ document.querySelectorAll('[data-nav]').forEach(el=>{
+  const selected=el.dataset.nav===view;
+  el.classList.toggle('active',selected);
+  if(selected)el.setAttribute('aria-current','page');else el.removeAttribute('aria-current');
+ });
+ const info=viewInfo[view];
+ $('pageCrumb').textContent=info[0];
+ $('pageTitle').textContent=view==='registrar'&&$('editId').value?'Editar balanceamento':info[1];
+ $('pageSubtitle').textContent=info[2];
+ $('overviewNotice').hidden=view!=='visao';
+ $('newRecordBtn').hidden=!canEdit()||view==='registrar';
+ if(scroll)window.scrollTo({top:0,behavior:'auto'});
+}
+document.querySelectorAll('[data-nav]').forEach(el=>el.addEventListener('click',e=>{
+ e.preventDefault();
+ const view=el.dataset.nav;
+ if(view==='registrar'){if(currentView!=='registrar')openModal();return;}
+ navigate(view);
+}));
+const docFields=[
+ ['doc_it_updated','docIt','IT'],
+ ['doc_crono_updated','docCrono','Cronoanálise'],
+ ['doc_videos_updated','docVideos','Vídeos']
+];
+// As marcações são guardadas no campo result já existente, sem adicionar colunas.
+const docBlockStart='[PULSE | DOCUMENTAÇÕES v1]';
+const docBlockEnd='[/PULSE | DOCUMENTAÇÕES]';
+function encodeDocResult(observations,values){
+ const lines=docFields.map(([key,,label])=>label+': '+(values[key]===true?'Atualizada':'Não confirmada'));
+ return (observations?observations+'\n\n':'')+[docBlockStart,...lines,docBlockEnd].join('\n');
+}
+function decodeDocRecord(raw){
+ if(!raw||typeof raw.result!=='string')return raw;
+ const text=raw.result;
+ // Aceita apenas o bloco completo, na última posição, com as três opções válidas.
+ const match=/(?:^|\n\n)\[PULSE \| DOCUMENTAÇÕES v1\]\nIT: (Atualizada|Não confirmada)\nCronoanálise: (Atualizada|Não confirmada)\nVídeos: (Atualizada|Não confirmada)\n\[\/PULSE \| DOCUMENTAÇÕES\]$/.exec(text);
+ if(!match)return raw;
+ return {...raw,result:text.slice(0,match.index),...Object.fromEntries(docFields.map(([key],i)=>[key,match[i+1]==='Atualizada']))};
+}
+function docValue(v){return v===true?'Atualizada':v===false?'Não confirmada':'Não informada'}
+function updateDocChecklist(){
+ const n=docFields.filter(([,id])=>$(id).checked).length;
+ for(const [,id] of docFields)$(id+'Status').textContent=docValue($(id).checked);
+ $('docProgress').textContent=n+' de 3 atualizadas';
+ $('docProgress').classList.toggle('complete',n===3);
+}
+function restoreDocChecklist(record){
+ for(const [key,id] of docFields)$(id).checked=record?.[key]===true;
+ updateDocChecklist();
+}
+function getDocPayload(){return Object.fromEntries(docFields.map(([key,id])=>[key,$(id).checked]))}
+function docSummary(record){
+ if(docFields.every(([key])=>record[key]==null))return '<span class="doc-history">Docs: não informadas</span>';
+ const n=docFields.filter(([key])=>record[key]===true).length;
+ return '<span class="doc-history'+(n===3?' complete':'')+'">Docs: '+n+'/3 atualizadas</span>';
+}
+const roleNames={admin:'Administrador',editor:'Editor',viewer:'Consulta'};
+const canEdit=()=>role==='admin'||role==='editor';
+const canAdmin=()=>role==='admin';
+const dateBR=v=>v ? v.split('-').slice(0,3).reverse().join('/') : '—';
+const dtBR=v=>v ? new Date(v).toLocaleString('pt-BR') : '—';
+const norm=v=>String(v??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+const localDay=()=>{const now=new Date();return [now.getFullYear(),String(now.getMonth()+1).padStart(2,'0'),String(now.getDate()).padStart(2,'0')].join('-')};
+function toast(msg){$('toast').textContent=msg;$('toast').classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').classList.remove('show'),4200)}
+function errMsg(e){return e?.message || 'Falha de conexão. Confira sua internet e as configurações do Supabase.'}
+function showModal(id){$(id).classList.add('show')}
+function hideModal(id){$(id).classList.remove('show')}
+function closeModal(){if(currentView==='registrar')navigate(returnView==='registrar'?'historico':returnView)}
+function setConnection(msg,bad=false){$('connection').textContent=msg;$('connection').classList.toggle('failed',bad)}
+function saveSession(data){session={access_token:data.access_token,refresh_token:data.refresh_token,expires_at:data.expires_at||Math.floor(Date.now()/1000)+Number(data.expires_in||3600),user:data.user||session?.user};try{sessionStorage.setItem(STORAGE,JSON.stringify(session))}catch{}}
+function clearSession(){currentView='visao';returnView='visao';epoch++;session=null;role=null;records=[];catalog=[];audit=[];validations=[];validationMap=new Map();picked.clear();statusPage=0;historyPage=0;auditPage=0;auditState="idle";auditFetch++;metadataState='not_loaded';availableModels=[];modelSelections.mpPicker.clear();modelSelections.mpStatus.clear();loading=false;refreshPromise=null;try{sessionStorage.removeItem(STORAGE)}catch{};document.querySelectorAll('.modalbg').forEach(x=>x.classList.remove('show'));$('app').hidden=true;$('login').hidden=false;$('password').value='';$('newPassword').value='';$('detailBody').textContent='';$('historyRows').textContent='';$('mpStatusList').textContent='';$('auditRows').textContent='';$('loginError').textContent=''}
+async function http(path, options={}){
+ const {method='GET',body,token,prefer}=options;
+ const headers={apikey:PUBLIC_KEY,Accept:'application/json'};
+ if(body!==undefined)headers['Content-Type']='application/json';
+ if(token)headers.Authorization='Bearer '+token;
+ if(prefer)headers.Prefer=prefer;
+ let res;
+ try {res=await fetch(URL_SB+path,{method,headers,body:body===undefined?undefined:JSON.stringify(body),cache:'no-store'});}
+ catch{throw new Error('Não foi possível acessar o Supabase. Verifique a conexão ou o bloqueio da rede.')}
+ const raw=await res.text();let data=null;
+ if(raw){try{data=JSON.parse(raw)}catch{data=raw}}
+ if(!res.ok){let e=new Error(data?.msg||data?.message||data?.error_description||data?.error||('Erro HTTP '+res.status));e.status=res.status;throw e}
+ return data;
+}
+async function freshToken(force=false){
+ if(!session)throw new Error('Sessão encerrada. Entre novamente.');
+ if(!force && session.expires_at>Date.now()/1000+90)return session.access_token;
+ if(!refreshPromise){
+  let current=epoch,token=session.refresh_token;
+  refreshPromise=(async()=>{try{
+   const data=await http('/auth/v1/token?grant_type=refresh_token',{method:'POST',body:{refresh_token:token}});
+   if(current!==epoch)throw new Error('Sessão encerrada.');
+   saveSession(data);return session.access_token;
+  }catch(e){if(current===epoch&&(e.status===400||e.status===401||e.status===403)){clearSession();$('loginError').textContent='Sua sessão expirou. Entre novamente.'}throw e}
+  finally{if(current===epoch)refreshPromise=null}})();
+ }
+ return refreshPromise;
+}
+async function api(path,opt={}){
+ const start=epoch;
+ let token=await freshToken();
+ try{const v=await http('/rest/v1/'+path,{...opt,token});if(start!==epoch)throw new Error('Sessão encerrada.');return v}
+ catch(e){if(e.status!==401||start!==epoch)throw e;token=await freshToken(true);const v=await http('/rest/v1/'+path,{...opt,token});if(start!==epoch)throw new Error('Sessão encerrada.');return v}
+}
+async function allRows(query){
+ let out=[],offset=0;
+ while(true){let page=await api(query+'&limit=500&offset='+offset);if(!Array.isArray(page))throw new Error('Resposta inesperada do banco.');out.push(...page);if(page.length<500)break;offset+=page.length}
+ return out;
+}
+async function checkRole(){
+ if(!session?.user?.id)throw new Error('Não foi possível identificar a conta.');
+ const rows=await api('mp_users?select=role&user_id=eq.'+encodeURIComponent(session.user.id));
+ const candidate=rows?.[0]?.role;
+ if(!roleNames[candidate]){clearSession();throw new Error('A conta foi criada, mas ainda não tem permissão no sistema. Solicite acesso ao administrador.')}
+ role=candidate;
+ document.querySelectorAll('[data-admin]').forEach(el=>el.hidden=!canAdmin());
+ document.querySelectorAll('[data-editor]').forEach(el=>el.hidden=!canEdit());
+ navigate(currentView,false);
+ $('userInfo').textContent=(session.user.email||'Usuário')+' · '+roleNames[role];
+}
+async function activate(){
+ await checkRole();await refreshDashboard(false,true);$('login').hidden=true;$('app').hidden=false;
+}
+$('loginForm').addEventListener('submit',async e=>{
+ e.preventDefault();$('loginBtn').disabled=true;$('loginError').textContent='Entrando…';
+ try{
+ const data=await http('/auth/v1/token?grant_type=password',{method:'POST',body:{email:$('email').value.trim(),password:$('password').value}});
+ if(!data?.access_token||!data?.user?.id)throw new Error('Resposta de autenticação inválida.');
+ epoch++;saveSession(data);$('password').value='';await activate();$('loginError').textContent='';
+ }catch(e){clearSession();$('loginError').textContent=errMsg(e)}
+ finally{$('loginBtn').disabled=false}
+});
+async function logout(){const token=session?.access_token;clearSession();if(token)try{await http('/auth/v1/logout?scope=local',{method:'POST',token})}catch{}}
+async function restore(){try{let saved=JSON.parse(sessionStorage.getItem(STORAGE)||'null');if(saved?.access_token&&saved?.refresh_token&&saved?.user?.id){session=saved;await activate()}}catch(e){clearSession();$('loginError').textContent=errMsg(e)}}
+function openPassword(){$('newPassword').value='';showModal('passwordModal')}
+$('passwordForm').addEventListener('submit',async e=>{e.preventDefault();let btn=e.submitter;btn.disabled=true;try{let token=await freshToken();await http('/auth/v1/user',{method:'PUT',token,body:{password:$('newPassword').value}});$('newPassword').value='';hideModal('passwordModal');toast('Senha alterada. Use a nova senha no próximo acesso.')}catch(e){toast(errMsg(e))}finally{btn.disabled=false}});
+async function refreshDashboard(notify=false,initial=false){
+ if(loading || !session)return;
+ loading=true;const start=epoch;
+ setConnection('Atualizando registros…');
+ try{
+  await checkRole();
+  const [c,r,metadata]=await Promise.all([allRows('mp_catalog?select=*&order=name.asc,id.asc'),allRows('mp_records?select=*&order=date.desc,id.desc'),readValidations()]);
+  if(start!==epoch)return;
+  catalog=c;records=r.map(decodeDocRecord);validations=metadata.rows;metadataState=metadata.state;validationMap=new Map();for(const v of validations){if(!validationMap.has(v.manpower_id))validationMap.set(v.manpower_id,[]);validationMap.get(v.manpower_id).push(v)}syncMetadataFilters();render();setConnection('● Sincronizado com o Supabase · '+new Date().toLocaleTimeString('pt-BR'));
+  if(canAdmin())await loadAudit(false);
+  if(notify)toast('Registros atualizados.');
+ }catch(e){if(start===epoch){setConnection('Falha na sincronização — os dados podem estar desatualizados.',true);if(notify)toast(errMsg(e))}if(initial)throw e}
+ finally{if(start===epoch)loading=false}
+}
+setInterval(()=>{if(session&&!document.hidden&&currentView!=='registrar'&&!document.querySelector('.modalbg.show'))refreshDashboard()},30000);
+async function readValidations(){
+ try {return {rows:await allRows('mp_validations?select=full_code,manpower_id,line,station,position,element,vehicle_model&order=full_code.asc'),state:'ready'}}
+ catch(e){return {rows:[],state:'unavailable'}}
+}
+function fillSelect(id,values,label){
+ const el=$(id),previous=el.value;
+ el.innerHTML='<option value="">'+esc(label)+'</option>'+values.map(v=>`<option value="${esc(v)}">${esc(v)}</option>`).join('');
+ el.value=values.includes(previous)?previous:'';
+}
+function syncMetadataFilters(){
+ const lines=[...new Set(validations.map(v=>v.line))].sort((a,b)=>a.localeCompare(b,'pt-BR'));
+ availableModels=[...new Set(validations.map(v=>v.vehicle_model))].sort((a,b)=>a.localeCompare(b,'pt-BR'));
+ for(const prefix of ['mpStatus','mpPicker']){
+  fillSelect(prefix+'Line',lines,'Todas as linhas');
+  modelSelections[prefix]=new Set([...modelSelections[prefix]].filter(v=>availableModels.includes(v)));
+  renderModelChoices(prefix);
+ }
+ $('metadataNote').textContent=metadataState==='ready'?(validations.length?validations.length+' validações por modelo · filtros de referência; status por código oficial.':'Nenhuma validação por modelo importada.'):'Filtros de linha/modelo indisponíveis. Execute o SQL de importação ou atualize o painel.';
+}
+function renderModelChoices(prefix){
+ const selected=modelSelections[prefix],choices=$(prefix+'ModelChoices');
+ choices.innerHTML=availableModels.length?availableModels.map(model=>`<label><input type="checkbox" value="${esc(model)}" ${selected.has(model)?'checked':''} onchange="modelChanged('${prefix}',this)"><span>${esc(model)}</span></label>`).join(''):'<div class="model-empty">Nenhum modelo cadastrado.</div>';
+ updateModelSummary(prefix);
+}
+function updateModelSummary(prefix){
+ const selected=[...modelSelections[prefix]];
+ const summary=$(prefix+'ModelSummary');
+ summary.textContent=selected.length===0?'Todos os modelos':selected.length===1?selected[0]:selected.length+' modelos selecionados';
+ summary.title=selected.length?selected.join(', '):'Todos os modelos (sem filtro)';
+ const caption=$(prefix+'ModelSelected');
+ caption.textContent=selected.length?'Modelos: '+selected.join(' · '):'';
+ caption.hidden=!selected.length;
+}
+function applyModelFilter(prefix){
+ if(prefix==='mpStatus'){statusPage=0;renderMPStatus()}else renderPicker();
+}
+function modelChanged(prefix,checkbox){
+ if(!availableModels.includes(checkbox.value))return;
+ const selected=modelSelections[prefix];
+ if(checkbox.checked)selected.add(checkbox.value);else selected.delete(checkbox.value);
+ updateModelSummary(prefix);applyModelFilter(prefix);
+}
+function clearModelSelection(prefix,apply=true){
+ modelSelections[prefix].clear();renderModelChoices(prefix);
+ if(apply)applyModelFilter(prefix);
+}
+function matchMP(m,q,line,models=new Set()){
+ const vs=validationMap.get(m.id)||[];
+ const byContext=vs.filter(v=>(!line||v.line===line)&&(!models.size||models.has(v.vehicle_model)));
+ if((line||models.size)&&!byContext.length)return false;
+ if(!q)return true;
+ return norm(m.name).includes(q)||byContext.some(v=>norm([v.full_code,v.line,v.station,v.position,v.vehicle_model,String(v.element)].join(' ')).includes(q));
+}
+function contextLabel(id){
+ const v=validationMap.get(id)||[];
+ const stations=[...new Set(v.map(x=>x.line+' · '+x.station))];
+ return stations.join(' / ');
+}
+function renderMPStatus(){
+ const q=norm($('mpStatusSearch').value),line=$('mpStatusLine').value,models=modelSelections.mpStatus,filter=$('mpStatusFilter').value;
+ const active=records.filter(r=>r.status==='Em andamento');
+ const activeIds=new Set(active.flatMap(r=>r.manpower_ids));
+ const matching=catalog.filter(m=>(m.active||activeIds.has(m.id))&&matchMP(m,q,line,models)&&(!filter||(filter==='active'?activeIds.has(m.id):!activeIds.has(m.id))));
+ matching.sort((a,b)=>Number(activeIds.has(b.id))-Number(activeIds.has(a.id))||a.name.localeCompare(b.name,'pt-BR'));
+ const pageSize=24,pageCount=Math.max(1,Math.ceil(matching.length/pageSize));statusPage=Math.min(Math.max(0,statusPage),pageCount-1);
+ const page=matching.slice(statusPage*pageSize,(statusPage+1)*pageSize);
+ $('mpStatusList').innerHTML=page.length?page.map(m=>{let current=active.filter(r=>r.manpower_ids.includes(m.id));let ctx=contextLabel(m.id);return `<div class="mp-tile"><b>${esc(m.name)}${!m.active?' (inativo)':''}</b>${ctx?'<div class="hint" style="margin:0 0 7px">'+esc(ctx)+'</div>':''}<span class="tag ${current.length?'active':'done'}">${current.length?'Em balanceamento':'Sem balanceamento em andamento'}</span><div class="hint">${current.length?current.length+' caso(s) · '+esc([...new Set(current.map(r=>r.reason))].join(' • ')):'Nenhum caso ativo'}</div><button class="mini" style="margin-top:8px" onclick="filterMP('${safeId(m.id)}')">Consultar histórico</button></div>`}).join(''):'<div class="empty">Nenhum Manpower correspondente.</div>';
+ $('mpPageLabel').textContent=matching.length?'Mostrando '+(statusPage*pageSize+1)+'–'+Math.min(matching.length,(statusPage+1)*pageSize)+' de '+matching.length:'Nenhum resultado';
+ $('mpPrev').disabled=statusPage===0;$('mpNext').disabled=statusPage>=pageCount-1;
+}
+function updatePicked(){
+ const names=catalog.filter(m=>picked.has(m.id)).map(m=>m.name);
+ $('mpSelected').textContent=names.length?names.length+' selecionado(s): '+names.join(', '):'Nenhum Manpower selecionado.';
+}
+function pickerChange(el){if(el.checked)picked.add(el.value);else picked.delete(el.value);updatePicked()}
+function renderPicker(){
+ const q=norm($('mpPickerSearch').value),line=$('mpPickerLine').value,models=modelSelections.mpPicker;
+ const rows=catalog.filter(m=>(m.active||picked.has(m.id))&&matchMP(m,q,line,models));
+ $('manpowers').innerHTML=rows.length?rows.map(m=>`<label><input type="checkbox" value="${safeId(m.id)}" ${picked.has(m.id)?'checked':''} onchange="pickerChange(this)"> <span>${esc(m.name)}${m.active?'':' (inativo)'}<small class="hint">${esc(contextLabel(m.id))}</small></span></label>`).join(''):'<div class="empty">Nenhum código encontrado para os filtros.</div>';
+ updatePicked();
+}
+function render(){
+ let active=records.filter(r=>r.status==='Em andamento'),done=records.filter(r=>r.status==='Concluído');
+ let activeIds=new Set(active.flatMap(r=>r.manpower_ids)),activeCatalog=catalog.filter(m=>m.active),activeCount=activeCatalog.filter(m=>activeIds.has(m.id)).length;
+ $('activeCount').textContent=active.length;$('doneCount').textContent=done.length;$('peopleCount').textContent=records.reduce((a,r)=>a+r.people,0);
+ $('statusActive').textContent=active.length;$('statusDone').textContent=done.length;$('sectorCount').textContent=new Set(records.flatMap(r=>r.manpower_ids)).size;
+ const latest=records.slice().sort((a,b)=>b.updated_at.localeCompare(a.updated_at))[0];$('lastRecord').textContent=latest?dtBR(latest.updated_at):'Nenhum';
+ let counts={};records.forEach(r=>counts[r.reason]=(counts[r.reason]||0)+1);
+ let sorted=Object.entries(counts).sort((a,b)=>b[1]-a[1]);$('topReason').textContent=sorted[0]?.[0]||'—';$('reasonTotal').textContent=records.length+' registros';
+ let max=sorted[0]?.[1]||1;$('reasonChart').innerHTML=sorted.length?sorted.map(([name,n])=>`<div class="reason-row"><span>${esc(name)}</span><div class="track"><i style="width:${n/max*100}%"></i></div><b>${n}</b></div>`).join(''):'<div class="empty">Ainda não há balanceamentos registrados.</div>';
+ $('mpSummary').textContent=activeCount+' de '+activeCatalog.length+' ativos em balanceamento';
+ renderMPStatus();
+ const mp=$('manpowerFilter'),rf=$('reasonFilter'),previous=mp.value,prevReason=rf.value;
+ mp.innerHTML='<option value="Todos">Todos os Manpowers</option>'+catalog.map(m=>`<option value="${safeId(m.id)}">${esc(m.name)}${m.active?'':' (inativo)'}</option>`).join('');
+ if(catalog.some(m=>m.id===previous))mp.value=previous;
+ rf.innerHTML='<option value="Todos">Todos os motivos</option>'+sorted.map(([n])=>`<option>${esc(n)}</option>`).join('');
+ if(sorted.some(([n])=>n===prevReason))rf.value=prevReason;
+ renderHistory();
+}
+function historyFilterMismatch(from,to){return from&&to&&from>to}
+function historyPager(prefix,total,size,page){
+ const pages=Math.max(1,Math.ceil(total/size));
+ page=Math.max(0,Math.min(page,pages-1));
+ $(prefix+'PageLabel').textContent=total?'Mostrando '+(page*size+1)+'–'+Math.min(total,(page+1)*size)+' de '+total:'0 resultados';
+ $(prefix+'PageNumber').textContent=(page+1)+' / '+pages;
+ $(prefix+'Prev').disabled=page===0;$(prefix+'Next').disabled=page>=pages-1;
+ return page;
+}
+function applyHistoryFilters(){historyPage=0;renderHistory()}
+function resetHistoryFilters(renderNow=true){
+ for(const k of ['search','historyFrom','historyTo'])$(k).value='';
+ for(const k of ['statusFilter','manpowerFilter','reasonFilter'])$(k).value='Todos';
+ $('historySort').value='recent';historyPage=0;if(renderNow)renderHistory();
+}
+function mpChips(names,limit=4){
+ const list=Array.isArray(names)?names:[];
+ return '<div class="h-mp-tags">'+list.slice(0,limit).map(n=>'<span class="h-mp-tag">'+esc(n)+'</span>').join('')+(list.length>limit?'<span class="h-mp-tag h-more" title="'+esc(list.slice(limit).join(', '))+'">+'+(list.length-limit)+'</span>':'')+(list.length?'':'<span class="hint">—</span>')+'</div>';
+}
+function recordActions(r){
+ const id=safeId(r.id);return `<div class="history-actions"><button class="mini history-view" onclick="showDetails('${id}')">Detalhes</button>${canEdit()?`<button class="mini" onclick="openModal('${id}')">Editar</button>`:''}${canAdmin()?`<button class="mini history-delete" onclick="removeRecord('${id}')">Excluir</button>`:''}</div>`;
+}
+function renderHistory(){
+ const q=norm($('search').value),sf=$('statusFilter').value,mp=$('manpowerFilter').value,rf=$('reasonFilter').value,from=$('historyFrom').value,to=$('historyTo').value;
+ const invalid=historyFilterMismatch(from,to);
+ const filtered=invalid?[]:records.filter(r=>(sf==='Todos'||!sf||r.status===sf)&&(mp==='Todos'||!mp||r.manpower_ids.includes(mp))&&(rf==='Todos'||!rf||r.reason===rf)&&(!from||r.date>=from)&&(!to||r.date<=to)&&norm([...r.manpower_names,r.reason,r.why,r.owner,r.action,r.result].join(' ')).includes(q));
+ const sort=$('historySort').value;
+ filtered.sort((a,b)=>sort==='oldest'?String(a.date).localeCompare(String(b.date)):sort==='updated'?String(b.updated_at).localeCompare(String(a.updated_at)):String(b.date).localeCompare(String(a.date))||String(b.updated_at).localeCompare(String(a.updated_at)));
+ const size=Number($('historySize').value)||10;
+ historyPage=historyPager('history',filtered.length,size,historyPage);
+ const page=filtered.slice(historyPage*size,(historyPage+1)*size);
+ $('recordCount').textContent=filtered.length+' de '+records.length+' registros';
+ $('historyInProgress').textContent=filtered.filter(r=>r.status==='Em andamento').length;
+ $('historyCompleted').textContent=filtered.filter(r=>r.status==='Concluído').length;
+ $('historyRows').innerHTML=page.length?page.map(r=>`<tr><td data-label="Data / turno"><div><span class="h-date">${esc(dateBR(r.date))}</span><small class="hint">${esc(r.shift||'Não informado')}</small></div></td><td data-label="Manpowers"><div>${mpChips(r.manpower_names)}<div class="h-people">${esc(r.people)} pessoa(s)</div></div></td><td data-label="Status"><div><span class="tag ${r.status==='Concluído'?'done':'active'}">${esc(r.status)}</span><div>${docSummary(r)}</div></div></td><td data-label="Motivo"><div><span class="h-primary">${esc(r.reason)}</span><span class="h-why" title="${esc(r.why)}">${esc(r.why||'—')}</span></div></td><td data-label="Responsável"><div class="h-primary">${esc(r.owner||'—')}</div></td><td data-label="Ações">${recordActions(r)}</td></tr>`).join(''):'<tr><td colspan="6" class="empty">'+(invalid?'A data inicial deve ser anterior ou igual à data final.':records.length?'Nenhum registro corresponde aos filtros selecionados.':'Nenhum balanceamento registrado. Clique em “Registrar balanceamento” para começar.')+'</td></tr>';
+}
+function filterMP(id){resetHistoryFilters(false);$('manpowerFilter').value=id;renderHistory();navigate('historico')}
+function manageManpowers(){if(!canAdmin())return;$('mpCatalogSearch').value='';renderCatalog();showModal('catalogModal')}
+function renderCatalog(){
+ const q=norm($('mpCatalogSearch').value);
+ let rows=catalog.filter(m=>matchMP(m,q,''));
+ $('catalogList').innerHTML=rows.length?rows.map(m=>`<div class="catalog-row"><b>${esc(m.name)}<small>${esc(contextLabel(m.id))}</small></b><span class="tag ${m.active?'done':'none'}">${m.active?'Ativo':'Inativo'}</span><button class="mini" onclick="toggleMP('${safeId(m.id)}',${!m.active})">${m.active?'Desativar':'Reativar'}</button></div>`).join(''):'<div class="empty">Nenhum Manpower encontrado.</div>';
+}
+$('catalogForm').addEventListener('submit',async e=>{e.preventDefault();if(!canAdmin())return;let name=$('catalogName').value.trim();if(!name)return;const btn=e.submitter;btn.disabled=true;try{await api('mp_catalog',{method:'POST',body:{name},prefer:'return=representation'});$('catalogName').value='';await refreshDashboard();renderCatalog();toast('Manpower cadastrado.')}catch(e){toast(e.message.includes('duplicate')?'Nome já cadastrado. Reative-o se necessário.':errMsg(e))}finally{btn.disabled=false}});
+async function toggleMP(id,active){if(!canAdmin())return;try{if(!active&&records.some(r=>r.status==='Em andamento'&&r.manpower_ids.includes(id))&&!confirm('Este Manpower tem balanceamentos em andamento. Deseja desativá-lo mesmo assim?'))return;let rows=await api('mp_catalog?id=eq.'+id,{method:'PATCH',body:{active},prefer:'return=representation'});if(!rows?.length)throw new Error('Não foi possível alterar o Manpower.');await refreshDashboard();renderCatalog();toast(active?'Manpower reativado.':'Manpower desativado. Histórico preservado.')}catch(e){toast(errMsg(e))}}
+function openModal(id){
+ if(!canEdit())return;
+ let old=id?records.find(r=>r.id===id):null;if(id&&!old)return;
+ if(!old&&!catalog.some(m=>m.active)){toast('Cadastre ao menos um Manpower ativo antes de registrar.');if(canAdmin())manageManpowers();return;}
+ $('modalTitle').textContent=old?'Editar registro':'Registrar balanceamento';$('editId').value=old?.id||'';editVersion=old?.version??null;
+ for(let k of ['date','status','shift','reason','people','why','action','owner','due','result'])$(k).value=old?.[k]??({date:localDay(),status:'Em andamento',shift:'Não informado'}[k]||'');
+ restoreDocChecklist(old);
+ picked=new Set(old?.manpower_ids||[]);
+ $('mpPickerSearch').value='';$('mpPickerLine').value='';$('mpPickerModel').open=false;clearModelSelection('mpPicker',false);renderPicker();
+ if(currentView!=='registrar')returnView=currentView;
+ navigate('registrar');
+}
+async function saveRecord(){
+ if(!canEdit())return;
+ const val=k=>$(k).value.trim(),ids=[...picked],n=Number(val('people'));
+ if(!val('date')||!val('reason')||!val('why')||!ids.length||!Number.isInteger(n)||n<1){toast('Preencha data, motivo, justificativa, Manpower e quantidade de pessoas válida.');return}
+ if(val('why').length>5000||val('action').length>5000||val('result').length>5000||val('owner').length>200){toast('O texto excede o limite permitido.');return}
+ const storedResult=encodeDocResult(val('result'),getDocPayload());
+ if(storedResult.length>5000){toast('As observações e o checklist juntos excedem 5.000 caracteres. Reduza o texto das observações.');return}
+ const id=val('editId'),body={date:val('date'),status:val('status'),manpower_ids:ids,shift:val('shift'),reason:val('reason'),people:n,why:val('why'),action:val('action'),owner:val('owner'),due:val('due')||null,result:storedResult};
+ $('saveBtn').disabled=true;
+ try{let rows=await api(id?'mp_records?id=eq.'+id+'&version=eq.'+editVersion:'mp_records',{method:id?'PATCH':'POST',body,prefer:'return=representation'});if(!rows?.length)throw new Error('O registro foi alterado por outro usuário ou o acesso foi revogado. Feche e atualize antes de tentar novamente.');closeModal();await refreshDashboard();toast(id?'Registro atualizado.':'Balanceamento registrado.')}
+ catch(e){toast(errMsg(e))}finally{$('saveBtn').disabled=false}
+}
+async function removeRecord(id){if(!canAdmin())return;let r=records.find(x=>x.id===id);if(!r||!confirm('Excluir este balanceamento? A exclusão ficará registrada na auditoria.'))return;try{let rows=await api('mp_records?id=eq.'+id+'&version=eq.'+r.version,{method:'DELETE',prefer:'return=representation'});if(!rows?.length)throw new Error('Registro alterado ou não autorizado. Atualize o painel.');await refreshDashboard();toast('Registro excluído. A auditoria foi preservada.')}catch(e){toast(errMsg(e))}}
+function detailValue(label,value,full=false){return `<div class="detail-value${full?' full':''}"><small>${esc(label)}</small><div>${esc(value===null||value===undefined||value===''?'—':value)}</div></div>`}
+function detailSection(title,items){return '<section class="detail-section"><h3>'+esc(title)+'</h3><div class="detail-grid">'+items.map(item=>detailValue(...item)).join('')+'</div></section>'}
+function showDetails(id){
+ const r=records.find(x=>x.id===id);if(!r)return;
+ $('detailTitle').textContent='Detalhes do balanceamento';
+ $('detailBody').innerHTML=`<div class="detail-overview"><div><small>Data</small><b>${esc(dateBR(r.date))}</b></div><div><small>Manpowers envolvidos</small>${mpChips(r.manpower_names,1000)}</div><div><small>Status</small><span class="tag ${r.status==='Concluído'?'done':'active'}">${esc(r.status)}</span></div></div>`+
+ detailSection('Motivo e justificativa',[['Motivo principal',r.reason,true],['Por que está sendo realizado?',r.why,true]])+
+ detailSection('Planejamento e execução',[['Turno',r.shift],['Pessoas envolvidas',r.people],['Responsável',r.owner],['Previsão de conclusão',dateBR(r.due)],['Ação planejada / movimentação',r.action,true]])+
+ detailSection('Atualização de documentações',docFields.map(([key,,label])=>[label,docValue(r[key])]))+
+ detailSection('Resultado e acompanhamento',[['Resultado / observações',r.result,true],['Conclusão',dtBR(r.closed_at)],['Última atualização',dtBR(r.updated_at)]]);
+ showModal('detailsModal');
+}
+const eventNames={INSERT:'Criação',UPDATE:'Atualização',DELETE:'Exclusão'};
+const eventClasses={INSERT:'insert',UPDATE:'update',DELETE:'delete'};
+const auditFields=[['name','Nome do Manpower'],['active','Situação do cadastro'],['date','Data do balanceamento'],['status','Status'],['manpower_names','Manpowers'],['shift','Turno'],['reason','Motivo'],['people','Pessoas envolvidas'],['why','Justificativa'],['action','Ação planejada'],['owner','Responsável'],['due','Previsão de conclusão'],['result','Resultado / observações'],['closed_at','Conclusão'],...docFields.map(([key,,label])=>[key,'Documentação: '+label])];
+function eventTag(event){return `<span class="event-tag event-${eventClasses[event]||'other'}">${esc(eventNames[event]||event)}</span>`}
+function auditEntityName(entity){return entity==='mp_records'?'Balanceamento':entity==='mp_catalog'?'Cadastro de Manpower':'Registro'}
+function auditName(a){const d=a.after_data||a.before_data||{};return d.name||d.manpower_names?.join(', ')||'Registro'}
+function auditChanges(a){
+ const before=decodeDocRecord(a.before_data)||{},after=decodeDocRecord(a.after_data)||{};
+ return auditFields.filter(([k])=>a.event==='INSERT'?Object.hasOwn(after,k):a.event==='DELETE'?Object.hasOwn(before,k):JSON.stringify(before[k]??null)!==JSON.stringify(after[k]??null));
+}
+function auditDateKey(value){
+ if(!value)return '';const d=new Date(value);if(Number.isNaN(d.getTime()))return '';
+ return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
+}
+function auditTime(value){if(!value)return '—';const d=new Date(value);return Number.isNaN(d.getTime())?'—':d.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit',second:'2-digit'})}
+function applyAuditFilters(){auditPage=0;renderAudit()}
+function resetAuditFilters(){
+ for(const k of ['auditSearch','auditEntityFilter','auditEventFilter','auditFrom','auditTo'])$(k).value='';
+ auditPage=0;renderAudit();
+}
+function renderAudit(){
+ if(!canAdmin())return;
+ const q=norm($('auditSearch').value),entity=$('auditEntityFilter').value,event=$('auditEventFilter').value,from=$('auditFrom').value,to=$('auditTo').value;
+ const invalid=historyFilterMismatch(from,to);
+ const matched=invalid?[]:audit.map((a,i)=>({a,i})).filter(({a})=>{
+  const date=auditDateKey(a.happened_at);
+  return (!entity||a.entity===entity)&&(!event||a.event===event)&&(!from||date>=from)&&(!to||date<=to)&&norm([a.actor_email,auditName(a),auditEntityName(a.entity),eventNames[a.event],...auditChanges(a).map(x=>x[1]),JSON.stringify(a.before_data||{}),JSON.stringify(a.after_data||{})].join(' ')).includes(q);
+ });
+ const size=Number($('auditSize').value)||10;
+ auditPage=historyPager('audit',matched.length,size,auditPage);
+ $('auditCount').textContent=matched.length+' de '+audit.length+' alterações carregadas';
+ let page=matched.slice(auditPage*size,(auditPage+1)*size);
+ if(auditState==='loading'&&!audit.length){$('auditRows').innerHTML='<tr><td colspan="5" class="empty">Carregando alterações…</td></tr>';return}
+ if(auditState==='error'){$('auditRows').innerHTML='<tr><td colspan="5" class="empty">Não foi possível consultar a auditoria. Clique em Atualizar para tentar novamente.</td></tr>';return}
+ $('auditRows').innerHTML=page.length?page.map(({a,i})=>{
+  const changes=auditChanges(a),summary=a.event==='UPDATE'?(changes.length?changes.map(x=>x[1]).slice(0,4).join(' · ')+(changes.length>4?' +'+(changes.length-4):''):'Campos técnicos atualizados'):a.event==='INSERT'?'Registro incluído':a.event==='DELETE'?'Registro excluído':'Alteração registrada';
+  return `<tr><td data-label="Data / hora"><div><span class="h-date">${esc(dateBR(auditDateKey(a.happened_at)))}</span><small class="hint">${esc(auditTime(a.happened_at))}</small></div></td><td data-label="Usuário"><div class="h-primary">${esc(a.actor_email||'Administrador do banco')}</div></td><td data-label="Ação">${eventTag(a.event)}</td><td data-label="Registro"><div><span class="h-primary">${esc(auditName(a))}</span><small class="hint">${esc(auditEntityName(a.entity))}</small><span class="h-why" title="${esc(summary)}">${esc(summary)}</span></div></td><td data-label="Detalhes"><div class="history-actions"><button class="mini history-view" onclick="showAudit(${i})">Ver alteração</button></div></td></tr>`;
+ }).join(''):'<tr><td colspan="5" class="empty">'+(invalid?'A data inicial deve ser anterior ou igual à data final.':audit.length?'Nenhuma alteração corresponde aos filtros selecionados.':'Nenhuma alteração registrada.')+'</td></tr>';
+}
+async function loadAudit(notify=true){
+ if(!canAdmin())return;
+ const start=epoch,call=++auditFetch;
+ auditState='loading';renderAudit();
+ try{
+  const data=await api('mp_audit?select=*&order=happened_at.desc,id.desc&limit=100');
+  if(start!==epoch||call!==auditFetch||!canAdmin())return;
+  audit=Array.isArray(data)?data:[];auditState='ready';renderAudit();
+  if(notify)toast('Auditoria atualizada.');
+ }catch(e){if(start!==epoch||call!==auditFetch||!canAdmin())return;audit=[];auditState='error';renderAudit();if(notify)toast(errMsg(e))}
+}
+function auditValue(key,v){
+ if(docFields.some(([field])=>field===key))return docValue(v);
+ if(v===undefined||v===null||v==='')return '—';
+ if(key==='active')return v===true?'Ativo':v===false?'Inativo':String(v);
+ if(['date','due'].includes(key))return dateBR(v);
+ if(key==='closed_at')return dtBR(v);
+ if(Array.isArray(v))return v.join(', ');
+ return typeof v==='object'?JSON.stringify(v):String(v);
+}
+function showAudit(i){
+ if(!canAdmin())return;const a=audit[i];if(!a)return;
+ const before=decodeDocRecord(a.before_data)||{},after=decodeDocRecord(a.after_data)||{},changes=auditChanges(a);
+ $('detailTitle').textContent='Detalhes da alteração';
+ const comparison=changes.length?'<div class="diff-rows">'+changes.map(([k,label])=>`<div class="diff-row"><div class="diff-field-name">${esc(label)}</div><div class="diff-values"><div class="diff-before"><span class="diff-value-label">Antes</span>${esc(auditValue(k,before[k]))}</div><div class="diff-after"><span class="diff-value-label">Depois</span>${esc(auditValue(k,after[k]))}</div></div></div>`).join('')+'</div>':'<div class="detail-empty">Nenhuma alteração de conteúdo nos campos principais. Consulte os dados técnicos, se necessário.</div>';
+ $('detailBody').innerHTML=`<div class="audit-overview"><div><strong>${esc(auditName(a))}</strong><span class="hint">${esc(auditEntityName(a.entity))} · ${esc(a.actor_email||'Administrador do banco')}</span><span class="hint">${esc(dtBR(a.happened_at))}</span></div>${eventTag(a.event)}</div><div><b>Campos ${a.event==='UPDATE'?'alterados':a.event==='INSERT'?'incluídos':'removidos'} (${changes.length})</b></div>${comparison}<details class="technical-data"><summary>Dados técnicos completos (JSON)</summary><b>Antes</b><pre>${esc(a.before_data?JSON.stringify(a.before_data,null,2):'—')}</pre><b>Depois</b><pre>${esc(a.after_data?JSON.stringify(a.after_data,null,2):'—')}</pre></details>`;
+ showModal('detailsModal');
+}
+function exportCSV(){if(!records.length){toast('Ainda não há histórico para exportar.');return}const rows=[['Data','Status','Manpowers','Turno','Motivo','Justificativa','Pessoas envolvidas','Ação planejada','Responsável','Previsão','Resultado','Conclusão','Última atualização',...docFields.map(([,,label])=>label)],...records.map(r=>[r.date,r.status,r.manpower_names.join(', '),r.shift,r.reason,r.why,r.people,r.action,r.owner,r.due,r.result,r.closed_at,r.updated_at,...docFields.map(([key])=>docValue(r[key]))])];const csv='\uFEFF'+rows.map(row=>row.map(v=>{let s=String(v??'');if(/^[\s]*[=+@-]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"'}).join(';')).join('\r\n');let a=document.createElement('a'),url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8;'}));a.href=url;a.download='historico_balanceamento_manpower.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);toast('Histórico exportado.')}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){const dropdown=document.querySelector('.model-select[open]');if(dropdown){dropdown.open=false;e.preventDefault();dropdown.querySelector('summary')?.focus();return}const open=[...document.querySelectorAll('.modalbg.show')].pop();if(open)hideModal(open.id)}});
+document.addEventListener('click',e=>{document.querySelectorAll('.model-select[open]').forEach(el=>{if(!el.contains(e.target))el.open=false})});
+document.querySelectorAll('.modalbg').forEach(el=>el.addEventListener('click',e=>{if(e.target===el)hideModal(el.id)}));
+restore();
+</script>
+</body>
+</html>
